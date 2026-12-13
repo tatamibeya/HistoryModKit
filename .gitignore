@@ -3,7 +3,16 @@ Saved/
 Intermediate/
 DerivedDataCache/
 ModOutput/
-Releases/
+# Game release list (needed by Package MOD): only these two files are tracked; the .pak/.ucas/.utoc and guard files stay local
+/Releases/*
+!/Releases/Latest/
+/Releases/Latest/*
+!/Releases/Latest/Windows/
+/Releases/Latest/Windows/*
+!/Releases/Latest/Windows/AssetRegistry.bin
+!/Releases/Latest/Windows/Metadata/
+/Releases/Latest/Windows/Metadata/*
+!/Releases/Latest/Windows/Metadata/DevelopmentAssetRegistry.bin
 .vs/
 *.sln
 *.bak
