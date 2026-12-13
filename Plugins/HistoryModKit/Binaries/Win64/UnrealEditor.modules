@@ -1,0 +1,8 @@
+{
+	"BuildId": "47537391",
+	"Modules": 
+	{
+		"HistoryModKitEditor": "UnrealEditor-HistoryModKitEditor.dll",
+		"HistoryModMarkers": "UnrealEditor-HistoryModMarkers.dll"
+	}
+}

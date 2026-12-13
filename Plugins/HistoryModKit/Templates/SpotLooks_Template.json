@@ -1,0 +1,18 @@
+{
+  "_Note": "Copy to Plugins/<ModName>/ModFiles/SpotLooks.json. Each entry has SpotID (one spot, the DT_SpotList RowName) or SpotType (Village, City, Fort; Castle = Fort), not both. Every mesh is { \"Mesh\": path, \"Materials\": [paths, optional], \"Location\": [x, y, z], \"Rotation\": [pitch, yaw, roll], \"Scale\": [x, y, z] } (Location / Rotation / Scale optional, relative to the spot marker; usually leave them out). Make the mesh with its origin at the spot entrance (the spot marker) and the buildings on its +X side, inside the box of SpotBox_Town.glb / SpotBox_Castle.glb / SpotBox_Village.glb (Templates folder); the gate is that box's -X face, armies come out 3 m in front of the entrance facing -X. Mesh = your MOD's StaticMesh (/<ModName>/.../Name.Name) or a .glb without bones, path relative to the MOD root = your ModFiles folder (Plugins/<ModName>/ModFiles/Spots/Tower.glb is written \"Spots/Tower.glb\"; no leading / and no MOD name).",
+  "Spots": [
+    {
+      "SpotType": "Village",
+      "Meshes": [
+        { "Mesh": "/MyMod/Spots/SM_MyVillage.SM_MyVillage", "Materials": ["/MyMod/Materials/MI_Wood.MI_Wood"] }
+      ]
+    },
+    {
+      "SpotID": "ExampleTown",
+      "Meshes": [
+        { "Mesh": "Spots/MyTown.glb" },
+        { "Mesh": "Spots/Tower.glb", "Location": [1500, 600, 0], "Rotation": [0, 90, 0], "Scale": [1, 1, 1] }
+      ]
+    }
+  ]
+}

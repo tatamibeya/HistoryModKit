@@ -1,0 +1,20 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1",
+	"FriendlyName": "History MOD Kit",
+	"Description": "Markers and export / check tools for making 3D MODs of The End of History. The HistoryModMarkers module is also compiled into the game (same class paths).",
+	"Category": "History",
+	"CreatedBy": "Tatamibeya",
+	"CanContainContent": true,
+	"Modules": [
+		{ "Name": "HistoryModMarkers", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "HistoryModKitEditor", "Type": "Editor", "LoadingPhase": "Default" }
+	],
+	"Plugins": [
+		{ "Name": "glTFRuntime", "Enabled": true }
+	],
+	"LocalizationTargets": [
+		{ "Name": "HistoryModKit", "LoadingPolicy": "Editor", "ConfigGenerationPolicy": "User" }
+	]
+}

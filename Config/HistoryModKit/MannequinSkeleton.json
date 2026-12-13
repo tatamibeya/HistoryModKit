@@ -1,0 +1,290 @@
+{
+ "Note": "History body skeleton (HistoryBody_Reference.glb, the kit's /HistoryModKit/Mannequin/UE4_Mannequin_Skeleton): bone names and parents only. The UE4 Mannequin's 68 bones (from the UE 4.21 engine template asset) plus breast_l, breast_r (parent spine_03) and belly (parent spine_01) of the game body SKEL_CC_Male (2026-12-07). Parent \"\" = root.",
+ "BoneCount": 71,
+ "Bones": [
+  {
+   "Name": "root",
+   "Parent": ""
+  },
+  {
+   "Name": "pelvis",
+   "Parent": "root"
+  },
+  {
+   "Name": "spine_01",
+   "Parent": "pelvis"
+  },
+  {
+   "Name": "spine_02",
+   "Parent": "spine_01"
+  },
+  {
+   "Name": "spine_03",
+   "Parent": "spine_02"
+  },
+  {
+   "Name": "clavicle_l",
+   "Parent": "spine_03"
+  },
+  {
+   "Name": "upperarm_l",
+   "Parent": "clavicle_l"
+  },
+  {
+   "Name": "lowerarm_l",
+   "Parent": "upperarm_l"
+  },
+  {
+   "Name": "hand_l",
+   "Parent": "lowerarm_l"
+  },
+  {
+   "Name": "index_01_l",
+   "Parent": "hand_l"
+  },
+  {
+   "Name": "index_02_l",
+   "Parent": "index_01_l"
+  },
+  {
+   "Name": "index_03_l",
+   "Parent": "index_02_l"
+  },
+  {
+   "Name": "middle_01_l",
+   "Parent": "hand_l"
+  },
+  {
+   "Name": "middle_02_l",
+   "Parent": "middle_01_l"
+  },
+  {
+   "Name": "middle_03_l",
+   "Parent": "middle_02_l"
+  },
+  {
+   "Name": "pinky_01_l",
+   "Parent": "hand_l"
+  },
+  {
+   "Name": "pinky_02_l",
+   "Parent": "pinky_01_l"
+  },
+  {
+   "Name": "pinky_03_l",
+   "Parent": "pinky_02_l"
+  },
+  {
+   "Name": "ring_01_l",
+   "Parent": "hand_l"
+  },
+  {
+   "Name": "ring_02_l",
+   "Parent": "ring_01_l"
+  },
+  {
+   "Name": "ring_03_l",
+   "Parent": "ring_02_l"
+  },
+  {
+   "Name": "thumb_01_l",
+   "Parent": "hand_l"
+  },
+  {
+   "Name": "thumb_02_l",
+   "Parent": "thumb_01_l"
+  },
+  {
+   "Name": "thumb_03_l",
+   "Parent": "thumb_02_l"
+  },
+  {
+   "Name": "lowerarm_twist_01_l",
+   "Parent": "lowerarm_l"
+  },
+  {
+   "Name": "upperarm_twist_01_l",
+   "Parent": "upperarm_l"
+  },
+  {
+   "Name": "clavicle_r",
+   "Parent": "spine_03"
+  },
+  {
+   "Name": "upperarm_r",
+   "Parent": "clavicle_r"
+  },
+  {
+   "Name": "lowerarm_r",
+   "Parent": "upperarm_r"
+  },
+  {
+   "Name": "hand_r",
+   "Parent": "lowerarm_r"
+  },
+  {
+   "Name": "index_01_r",
+   "Parent": "hand_r"
+  },
+  {
+   "Name": "index_02_r",
+   "Parent": "index_01_r"
+  },
+  {
+   "Name": "index_03_r",
+   "Parent": "index_02_r"
+  },
+  {
+   "Name": "middle_01_r",
+   "Parent": "hand_r"
+  },
+  {
+   "Name": "middle_02_r",
+   "Parent": "middle_01_r"
+  },
+  {
+   "Name": "middle_03_r",
+   "Parent": "middle_02_r"
+  },
+  {
+   "Name": "pinky_01_r",
+   "Parent": "hand_r"
+  },
+  {
+   "Name": "pinky_02_r",
+   "Parent": "pinky_01_r"
+  },
+  {
+   "Name": "pinky_03_r",
+   "Parent": "pinky_02_r"
+  },
+  {
+   "Name": "ring_01_r",
+   "Parent": "hand_r"
+  },
+  {
+   "Name": "ring_02_r",
+   "Parent": "ring_01_r"
+  },
+  {
+   "Name": "ring_03_r",
+   "Parent": "ring_02_r"
+  },
+  {
+   "Name": "thumb_01_r",
+   "Parent": "hand_r"
+  },
+  {
+   "Name": "thumb_02_r",
+   "Parent": "thumb_01_r"
+  },
+  {
+   "Name": "thumb_03_r",
+   "Parent": "thumb_02_r"
+  },
+  {
+   "Name": "lowerarm_twist_01_r",
+   "Parent": "lowerarm_r"
+  },
+  {
+   "Name": "upperarm_twist_01_r",
+   "Parent": "upperarm_r"
+  },
+  {
+   "Name": "neck_01",
+   "Parent": "spine_03"
+  },
+  {
+   "Name": "head",
+   "Parent": "neck_01"
+  },
+  {
+   "Name": "thigh_l",
+   "Parent": "pelvis"
+  },
+  {
+   "Name": "calf_l",
+   "Parent": "thigh_l"
+  },
+  {
+   "Name": "calf_twist_01_l",
+   "Parent": "calf_l"
+  },
+  {
+   "Name": "foot_l",
+   "Parent": "calf_l"
+  },
+  {
+   "Name": "ball_l",
+   "Parent": "foot_l"
+  },
+  {
+   "Name": "thigh_twist_01_l",
+   "Parent": "thigh_l"
+  },
+  {
+   "Name": "thigh_r",
+   "Parent": "pelvis"
+  },
+  {
+   "Name": "calf_r",
+   "Parent": "thigh_r"
+  },
+  {
+   "Name": "calf_twist_01_r",
+   "Parent": "calf_r"
+  },
+  {
+   "Name": "foot_r",
+   "Parent": "calf_r"
+  },
+  {
+   "Name": "ball_r",
+   "Parent": "foot_r"
+  },
+  {
+   "Name": "thigh_twist_01_r",
+   "Parent": "thigh_r"
+  },
+  {
+   "Name": "ik_foot_root",
+   "Parent": "root"
+  },
+  {
+   "Name": "ik_foot_l",
+   "Parent": "ik_foot_root"
+  },
+  {
+   "Name": "ik_foot_r",
+   "Parent": "ik_foot_root"
+  },
+  {
+   "Name": "ik_hand_root",
+   "Parent": "root"
+  },
+  {
+   "Name": "ik_hand_gun",
+   "Parent": "ik_hand_root"
+  },
+  {
+   "Name": "ik_hand_l",
+   "Parent": "ik_hand_gun"
+  },
+  {
+   "Name": "ik_hand_r",
+   "Parent": "ik_hand_gun"
+  },
+  {
+   "Name": "breast_l",
+   "Parent": "spine_03"
+  },
+  {
+   "Name": "breast_r",
+   "Parent": "spine_03"
+  },
+  {
+   "Name": "belly",
+   "Parent": "spine_01"
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "RowName": "SampleTown",
+    "Name": "SampleTown",
+    "SpotType": "City",
+    "Location": {
+      "X": 0,
+      "Y": 0,
+      "Z": 0
+    },
+    "Transform": {
+      "Rotation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0,
+        "W": 1
+      },
+      "Translation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Scale3D": {
+        "X": 1,
+        "Y": 1,
+        "Z": 1
+      }
+    },
+    "ConnectionSpots": [],
+    "Texture": "",
+    "Population": 250,
+    "Commerce": 15,
+    "Agriculture": 210,
+    "Loyalty": 90,
+    "Food": 50,
+    "Safety": 74,
+    "Culture": "ルシュ",
+    "TradingAreaName": "ルシュ中核州地域",
+    "SquareTex": "None",
+    "LordName": "",
+    "LocalSoldierNames": [],
+    "Facility": [],
+    "BelongingVillages": [],
+    "GeneralStringMap": {}
+  },
+  {
+    "RowName": "SampleCastle",
+    "Name": "SampleCastle",
+    "SpotType": "Fort",
+    "Location": {
+      "X": 0,
+      "Y": 0,
+      "Z": 0
+    },
+    "Transform": {
+      "Rotation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0,
+        "W": 1
+      },
+      "Translation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Scale3D": {
+        "X": 1,
+        "Y": 1,
+        "Z": 1
+      }
+    },
+    "ConnectionSpots": [],
+    "Texture": "",
+    "Population": 250,
+    "Commerce": 15,
+    "Agriculture": 210,
+    "Loyalty": 90,
+    "Food": 50,
+    "Safety": 74,
+    "Culture": "ルシュ",
+    "TradingAreaName": "ルシュ中核州地域",
+    "SquareTex": "None",
+    "LordName": "",
+    "LocalSoldierNames": [],
+    "Facility": [],
+    "BelongingVillages": [],
+    "GeneralStringMap": {}
+  },
+  {
+    "RowName": "SampleVillage",
+    "Name": "SampleVillage",
+    "SpotType": "Village",
+    "Location": {
+      "X": 0,
+      "Y": 0,
+      "Z": 0
+    },
+    "Transform": {
+      "Rotation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0,
+        "W": 1
+      },
+      "Translation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Scale3D": {
+        "X": 1,
+        "Y": 1,
+        "Z": 1
+      }
+    },
+    "ConnectionSpots": [],
+    "Texture": "",
+    "Population": 250,
+    "Commerce": 15,
+    "Agriculture": 210,
+    "Loyalty": 90,
+    "Food": 50,
+    "Safety": 74,
+    "Culture": "ルシュ",
+    "TradingAreaName": "ルシュ中核州地域",
+    "SquareTex": "None",
+    "LordName": "",
+    "LocalSoldierNames": [],
+    "Facility": [],
+    "BelongingVillages": [],
+    "GeneralStringMap": {}
+  }
+]

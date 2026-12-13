@@ -1,0 +1,15 @@
+{
+ "_Note": "Attack skills a MOD can name in SoldierLookTemplate.json AttackSkill (decision 49A, 2026-12-07). Each name is the base game's asset MyDA_AISkill_<Name>; a MOD's own skill asset cannot be used. When the game gets a new skill, add its name here. Keys starting with _ are comments.",
+ "Skills": [
+  "OneHandSword",
+  "TwoHandsSword",
+  "ArrowAttack",
+  "GunAttack",
+  "Horse",
+  "Horse_ArrowAttack",
+  "Horse_GunAttack",
+  "CanonAttack",
+  "Tank",
+  "Airship"
+ ]
+}

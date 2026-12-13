@@ -1,0 +1,14 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.7",
+	"Category": "",
+	"Description": "The End of History - 3D MOD kit (for MOD authors). Includes copies of four small assets of the game for compatibility (three material parameter collections, one physical material); no other game assets.",
+	"Plugins": [
+		{ "Name": "HistoryModKit", "Enabled": true },
+		{ "Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "EditorScriptingUtilities", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "GLTFExporter", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "AndroidFileServer", "Enabled": false }
+	],
+	"TargetPlatforms": [ "Windows" ]
+}

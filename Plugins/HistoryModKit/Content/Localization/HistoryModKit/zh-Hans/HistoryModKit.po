@@ -1,0 +1,1569 @@
+# HistoryModKit Chinese (Simplified) translation.
+# © 2025 Tatamibeya
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: HistoryModKit\n"
+"POT-Creation-Date: 2026-12-11 19:30\n"
+"PO-Revision-Date: 2026-12-11 19:30\n"
+"Language-Team: \n"
+"Language: zh-Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Key:	PackageCancelled
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1003)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1003)
+msgctxt "HistoryModKit,PackageCancelled"
+msgid "Package MOD: cancelled (not everything was saved)."
+msgstr "Package MOD：已取消（并非所有内容都已保存）。"
+
+#. Key:	PackageBatFail
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1012)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1012)
+msgctxt "HistoryModKit,PackageBatFail"
+msgid "Could not open the package window ({0}). Close the editor and double-click Tools/PackageMod.bat in the kit folder instead."
+msgstr "无法打开打包窗口（{0}）。请关闭编辑器，改为双击套件文件夹中的 Tools/PackageMod.bat。"
+
+#. Key:	Menu
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1025)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1025)
+msgctxt "HistoryModKit,Menu"
+msgid "History MOD Kit"
+msgstr "History MOD Kit"
+
+#. Key:	MenuTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1025)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1025)
+msgctxt "HistoryModKit,MenuTip"
+msgid "The End of History 3D MOD Kit"
+msgstr "历史的终结 3D MOD 套件"
+
+#. Key:	SecMod
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1026)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1026)
+msgctxt "HistoryModKit,SecMod"
+msgid "MOD"
+msgstr "MOD"
+
+#. Key:	NewMod
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1027)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1027)
+msgctxt "HistoryModKit,NewMod"
+msgid "New MOD..."
+msgstr "新建 MOD..."
+
+#. Key:	NewModTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1027)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1027)
+msgctxt "HistoryModKit,NewModTip"
+msgid "Start a new MOD: name it and pick what to make (continent, battlefields, looks). The kit makes the MOD folder and copies the templates you picked"
+msgstr "开始一个新的 MOD：命名并选择要制作的内容（大陆、战场、外观）。套件会创建 MOD 文件夹并复制所选模板"
+
+#. Key:	AddToMod
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1028)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1028)
+msgctxt "HistoryModKit,AddToMod"
+msgid "Add to This MOD..."
+msgstr "添加到此 MOD..."
+
+#. Key:	AddToModTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1028)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1028)
+msgctxt "HistoryModKit,AddToModTip"
+msgid "Add more to the MOD of the open level: another battlefield, a continent, or the looks skeleton (Character / soldier looks) to import body parts onto"
+msgstr "向当前关卡所属的 MOD 添加内容：另一个战场、大陆，或用于导入身体部件的外观骨架（人物 / 士兵外观）"
+
+#. Key:	CheckAssets
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1029)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1029)
+msgctxt "HistoryModKit,CheckAssets"
+msgid "Check MOD Assets"
+msgstr "检查 MOD 资产"
+
+#. Key:	CheckAssetsTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1029)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1029)
+msgctxt "HistoryModKit,CheckAssetsTip"
+msgid "Check every asset and JSON file of the MOD of the open level, or of the MOD you choose when no MOD level is open (the same check runs first when you package). Results: Message Log > History MOD Kit; click a name to select it"
+msgstr "检查当前关卡所属 MOD（未打开 MOD 关卡时为所选 MOD）的全部资产和 JSON 文件（打包时也会先进行同样的检查）。结果：Message Log > History MOD Kit；点击名称即可选中"
+
+#. Key:	LookEditor
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1030)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1030)
+msgctxt "HistoryModKit,LookEditor"
+msgid "Look Template Editor..."
+msgstr "外观模板编辑器..."
+
+#. Key:	LookEditorTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1030)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1030)
+msgctxt "HistoryModKit,LookEditorTip"
+msgid "Make SoldierLookTemplate.json / UnitLookTemplate.json by dropping meshes and materials on a doll"
+msgstr "将网格体和材质拖放到人偶上，制作 SoldierLookTemplate.json / UnitLookTemplate.json"
+
+#. Key:	Package
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1031)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1031)
+msgctxt "HistoryModKit,Package"
+msgid "Package MOD..."
+msgstr "打包 MOD..."
+
+#. Key:	PackageTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1031)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1031)
+msgctxt "HistoryModKit,PackageTip"
+msgid "Make the finished MOD for the game (ModOutput/<MOD>). Choose the MOD in the window that opens. Saves, closes the editor and packages in a window of its own (6 steps)"
+msgstr "制作供游戏使用的完成版 MOD（ModOutput/<MOD>）。在打开的窗口中选择 MOD。保存后关闭编辑器，并在单独的窗口中打包（6 个步骤）"
+
+#. Key:	SecLevel
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1032)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1032)
+msgctxt "HistoryModKit,SecLevel"
+msgid "This level (the current level in Window > Levels)"
+msgstr "此关卡（Window > Levels 中的当前关卡）"
+
+#. Key:	Bake
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1033)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1033)
+msgctxt "HistoryModKit,Bake"
+msgid "Bake Navmesh"
+msgstr "烘焙导航网格"
+
+#. Key:	BakeTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1033)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1033)
+msgctxt "HistoryModKit,BakeTip"
+msgid "Build the navmesh (where soldiers can walk) and save it in the level. Run it again after you change the ground, walls or roads"
+msgstr "构建导航网格（士兵可行走的区域）并保存到关卡中。修改地面、城墙或道路后请重新执行"
+
+#. Key:	Check
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1034)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1034)
+msgctxt "HistoryModKit,Check"
+msgid "Check This Level"
+msgstr "检查此关卡"
+
+#. Key:	CheckTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1034)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1034)
+msgctxt "HistoryModKit,CheckTip"
+msgid "Check the open level: markers, ground, navmesh and actors the game cannot use. Results: Message Log > History MOD Kit; click a name to select the actor"
+msgstr "检查当前关卡：标记、地面、导航网格以及游戏无法使用的 Actor。结果：Message Log > History MOD Kit；点击名称即可选中该 Actor"
+
+#. Key:	Export
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1035)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1035)
+msgctxt "HistoryModKit,Export"
+msgid "Export Marker Data to JSON"
+msgstr "将标记导出为 JSON（DT_SpotList 等）"
+
+#. Key:	ExportTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1035)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1035)
+msgctxt "HistoryModKit,ExportTip"
+msgid "Writes the markers into the MOD's JSON files (battlefield: Battlefield.json / continent: DT_SpotList.json, World.json and SpotLooks.json). Terrain and navmesh are not exported; they go into the MOD at Package MOD"
+msgstr "将标记信息写入 MOD 的 JSON 文件（战场：Battlefield.json / 大陆：DT_SpotList.json、World.json、SpotLooks.json）。地形和 Navmesh 不在此导出，会在 Package MOD 时放入 MOD"
+
+#. Key:	TwoWay
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1036)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1036)
+msgctxt "HistoryModKit,TwoWay"
+msgid "Make Spot Connections Two-Way"
+msgstr "使据点连接变为双向"
+
+#. Key:	TwoWayTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1036)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1036)
+msgctxt "HistoryModKit,TwoWayTip"
+msgid "Continent: when spot A connects to B but B not to A, add B to A as well (connections must go both ways)"
+msgstr "大陆：当据点 A 连接到 B 而 B 未连接到 A 时，也为 B 添加到 A 的连接（连接必须是双向的）"
+
+#. Key:	RoadFromLandscape
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1037)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1037)
+msgctxt "HistoryModKit,RoadFromLandscape"
+msgid "Make Road Nav from Landscape Splines"
+msgstr "从地形样条生成道路 Navmesh 样条"
+
+#. Key:	RoadFromLandscapeTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1037)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1037)
+msgctxt "HistoryModKit,RoadFromLandscapeTip"
+msgid "Continent: makes one History Road Nav Spline for each run of joined landscape spline segments (Landscape mode > Splines; a junction splits the run), with the spline's Half-Width. Press again after you change the landscape splines: only the roads of changed splines are made again, nothing is doubled, roads you placed yourself are not touched"
+msgstr "大陆：为每段相连的地形样条线段生成一条 History Road Nav Spline（地形模式 > 样条；在岔路处分开），宽度为样条的 Half-Width。修改地形样条后再按一次：只重新生成改动处的道路，不会重复，也不会动你自己放置的道路"
+
+#. Key:	Battlement
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1038)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1038)
+msgctxt "HistoryModKit,Battlement"
+msgid "Make Selected Meshes Battlements"
+msgstr "将所选网格体设为城垛"
+
+#. Key:	BattlementTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1038)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1038)
+msgctxt "HistoryModKit,BattlementTip"
+msgid "Turns off the collision of the selected battlement meshes and puts History Battlement Collision boxes on their merlons (arrows pass, soldiers and cannon balls are blocked)"
+msgstr "关闭所选城垛网格体的碰撞，并在垛口上放置 History Battlement Collision 盒（箭可穿过，士兵和炮弹会被阻挡）"
+
+#. Key:	WorkActorsAdded
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1055)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1055)
+msgctxt "HistoryModKit,WorkActorsAdded"
+msgid "{0}: the kit added a sky, sun and navmesh for working. They are not saved with your level."
+msgstr "{0}：套件已添加用于编辑的天空、太阳和导航网格。它们不会保存到你的关卡中。"
+
+#. Key:	NoSpotId
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1096)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1096)
+msgctxt "HistoryModKit,NoSpotId"
+msgid "(no SpotID)"
+msgstr "（无 SpotID）"
+
+#. Key:	NoModYet
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(121)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(121)
+msgctxt "HistoryModKit,NoModYet"
+msgid "There is no MOD in this kit yet. Make one with New MOD... first."
+msgstr "此套件中还没有 MOD。请先用“New MOD...”创建一个。"
+
+#. Key:	KitMenuShot
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1221)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1221)
+msgctxt "HistoryModKit,KitMenuShot"
+msgid "History MOD Kit"
+msgstr "History MOD Kit"
+
+#. Key:	LogLabel
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1279)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1279)
+msgctxt "HistoryModKit,LogLabel"
+msgid "History MOD Kit"
+msgstr "History MOD Kit"
+
+#. Key:	SpotLooksOverwrite
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1296)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(1296)
+msgctxt "HistoryModKit,SpotLooksOverwrite"
+msgid "SpotLooks.json already has rows you wrote for these spots, and their markers also have a Look (.glb):\n\n{0}\n\nReplace your rows with the markers' Look? No keeps your rows (those spots are not written)."
+msgstr "SpotLooks.json 中已有你为以下据点编写的行，而这些据点的标记也有 Look（.glb）：\n\n{0}\n\n要用标记的 Look 替换你的行吗？选“否”则保留你的行（这些据点不写入）。"
+
+#. Key:	ModChoice
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(130)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(130)
+msgctxt "HistoryModKit,ModChoice"
+msgid "MOD"
+msgstr "MOD"
+
+#. Key:	ModChoiceTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(137)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(137)
+msgctxt "HistoryModKit,ModChoiceTip"
+msgid "The MOD to use. A MOD without a level (looks only) can be chosen here too"
+msgstr "要使用的 MOD。没有关卡的 MOD（仅外观）也可以在这里选择"
+
+#. Key:	SelectAssetTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(192)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(192)
+msgctxt "HistoryModKit,SelectAssetTip"
+msgid "Select this asset in the Content Browser"
+msgstr "在内容浏览器中选择此资产"
+
+#. Key:	ReportSummary
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(206)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(206)
+msgctxt "HistoryModKit,ReportSummary"
+msgid "{0}: {1} errors, {2} warnings"
+msgstr "{0}：{1} 个错误，{2} 个警告"
+
+#. Key:	CWorld
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(222)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(222)
+msgctxt "HistoryModKit,CWorld"
+msgid "Continent"
+msgstr "大陆"
+
+#. Key:	CWorldTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(222)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(222)
+msgctxt "HistoryModKit,CWorldTip"
+msgid "Copies the continent template to /<MOD>/Maps/<MOD>_World"
+msgstr "将大陆模板复制到 /<MOD>/Maps/<MOD>_World"
+
+#. Key:	CField
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(223)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(223)
+msgctxt "HistoryModKit,CField"
+msgid "Battlefield: field"
+msgstr "战场：野战"
+
+#. Key:	CFieldTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(223)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(223)
+msgctxt "HistoryModKit,CFieldTip"
+msgid "Copies the field battlefield template to /<MOD>/Maps/<MOD>_Field"
+msgstr "将野战战场模板复制到 /<MOD>/Maps/<MOD>_Field"
+
+#. Key:	CTown
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(224)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(224)
+msgctxt "HistoryModKit,CTown"
+msgid "Battlefield: town / castle"
+msgstr "战场：城市 / 城池"
+
+#. Key:	CTownTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(224)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(224)
+msgctxt "HistoryModKit,CTownTip"
+msgid "Copies the walled town template to /<MOD>/Maps/<MOD>_CityCastle"
+msgstr "将带城墙的城市模板复制到 /<MOD>/Maps/<MOD>_CityCastle"
+
+#. Key:	CVillage
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(225)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(225)
+msgctxt "HistoryModKit,CVillage"
+msgid "Battlefield: village"
+msgstr "战场：村庄"
+
+#. Key:	CVillageTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(225)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(225)
+msgctxt "HistoryModKit,CVillageTip"
+msgid "Copies the village template to /<MOD>/Maps/<MOD>_Village"
+msgstr "将村庄模板复制到 /<MOD>/Maps/<MOD>_Village"
+
+#. Key:	CLooks
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(226)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(226)
+msgctxt "HistoryModKit,CLooks"
+msgid "Character / soldier looks"
+msgstr "人物 / 士兵外观"
+
+#. Key:	CLooksTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(226)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(226)
+msgctxt "HistoryModKit,CLooksTip"
+msgid "Adds the MOD's own copy of the History body skeleton (71 bones, same as HistoryBody_Reference.glb; asset /<MOD>/Mannequin/UE4_Mannequin_Skeleton) to import parts onto"
+msgstr "添加 History 本体骨架的 MOD 专用副本（71 根骨骼，与 HistoryBody_Reference.glb 相同；资产 /<MOD>/Mannequin/UE4_Mannequin_Skeleton），用于导入部件"
+
+#. Key:	AddTitle
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(257)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(257)
+msgctxt "HistoryModKit,AddTitle"
+msgid "Add to MOD {0}"
+msgstr "添加到 MOD {0}"
+
+#. Key:	NewModTitle
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(257)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(257)
+msgctxt "HistoryModKit,NewModTitle"
+msgid "New MOD"
+msgstr "新建 MOD"
+
+#. Key:	NewModHelp
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(266)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(266)
+msgctxt "HistoryModKit,NewModHelp"
+msgid "MOD name (letters, digits and _, e.g. Author_HillField). It cannot be changed later."
+msgstr "MOD 名称（字母、数字和 _，例如 Author_HillField）。之后无法更改。"
+
+#. Key:	NewModHint
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(270)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(270)
+msgctxt "HistoryModKit,NewModHint"
+msgid "Author_ModName"
+msgstr "Author_ModName"
+
+#. Key:	ContentsHelp
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(275)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(275)
+msgctxt "HistoryModKit,ContentsHelp"
+msgid "What do you want to make? The kit copies only the templates you pick into the MOD (you can add more later with \"Add to This MOD\")."
+msgstr "要制作什么？套件只会把你选择的模板复制到 MOD 中（之后可以用“Add to This MOD”添加）。"
+
+#. Key:	Add
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(290)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(290)
+msgctxt "HistoryModKit,Add"
+msgid "Add"
+msgstr "添加"
+
+#. Key:	Create
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(290)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(290)
+msgctxt "HistoryModKit,Create"
+msgid "Create"
+msgstr "创建"
+
+#. Key:	Cancel
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(295)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(295)
+msgctxt "HistoryModKit,Cancel"
+msgid "Cancel"
+msgstr "取消"
+
+#. Key:	CreatedMod
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(315)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(315)
+msgctxt "HistoryModKit,CreatedMod"
+msgid "Created MOD \"{0}\".\nAssets go under /{0}/ in the Content Browser; JSON files go in its ModFiles folder ({1})."
+msgstr "已创建 MOD“{0}”。\n资产放在内容浏览器的 /{0}/ 下；JSON 文件放在其 ModFiles 文件夹（{1}）中。"
+
+#. Key:	AddedToMod
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(316)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(316)
+msgctxt "HistoryModKit,AddedToMod"
+msgid "Added to MOD \"{0}\"."
+msgstr "已添加到 MOD“{0}”。"
+
+#. Key:	CreatedList
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(319)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(319)
+msgctxt "HistoryModKit,CreatedList"
+msgid "{0}\n\nAdded:\n  {1}"
+msgstr "{0}\n\n已添加：\n  {1}"
+
+#. Key:	CreatedLevelHint
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(323)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(323)
+msgctxt "HistoryModKit,CreatedLevelHint"
+msgid "{0}\n\nDouble-click a level in /{1}/Maps/ to work on it. The kit adds a sky, sun and navmesh while you work; they are never saved with your level."
+msgstr "{0}\n\n双击 /{1}/Maps/ 中的关卡即可开始编辑。编辑期间套件会添加天空、太阳和导航网格，它们不会保存到你的关卡中。"
+
+#. Key:	OpenLevelFirstAdd
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(371)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(371)
+msgctxt "HistoryModKit,OpenLevelFirstAdd"
+msgid "Open a level of your MOD first (the kit cannot tell which MOD to add to)."
+msgstr "请先打开你的 MOD 的关卡（套件无法判断要添加到哪个 MOD）。"
+
+#. Key:	ExistTitle
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(396)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(396)
+msgctxt "HistoryModKit,ExistTitle"
+msgid "A level with the same name exists"
+msgstr "已有同名关卡"
+
+#. Key:	ExistText
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(405)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(405)
+msgctxt "HistoryModKit,ExistText"
+msgid "{0} already exists. What do you want to do?"
+msgstr "{0} 已存在。要怎么做？"
+
+#. Key:	ExistNote
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(410)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(410)
+msgctxt "HistoryModKit,ExistNote"
+msgid "Make it with another name: the template is copied as {0}; {1} stays as it is (for more than one battlefield of the same kind).\nOverwrite: {1} is moved to Saved/ReplacedLevels/{2}/ (not deleted) and the template is copied in its place. What you made in that level is no longer in the MOD."
+msgstr "用其他名称创建：把模板复制为 {0}，{1} 保持不变（用于制作多个同类战场）。\n覆盖：把 {1} 移到 Saved/ReplacedLevels/{2}/（不会删除），再用相同名称复制模板。在该关卡中制作的内容将不再属于 MOD。"
+
+#. Key:	ExistNumbered
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(417)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(417)
+msgctxt "HistoryModKit,ExistNumbered"
+msgid "Make it with another name ({0})"
+msgstr "用其他名称创建（{0}）"
+
+#. Key:	ExistOverwrite
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(422)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(422)
+msgctxt "HistoryModKit,ExistOverwrite"
+msgid "Overwrite"
+msgstr "覆盖"
+
+#. Key:	ExistCancel
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(426)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(426)
+msgctxt "HistoryModKit,ExistCancel"
+msgid "Cancel"
+msgstr "取消"
+
+#. Key:	ExistDirty
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(436)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(436)
+msgctxt "HistoryModKit,ExistDirty"
+msgid "{0} has unsaved changes. Save them before the level is moved to Saved/ReplacedLevels/?"
+msgstr "{0} 有未保存的更改。移到 Saved/ReplacedLevels/ 之前要保存吗？"
+
+#. Key:	ExportNothing
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(576)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(576)
+msgctxt "HistoryModKit,ExportNothing"
+msgid "No JSON file was written ({0} errors). See Message Log > History MOD Kit."
+msgstr "未写入任何 JSON 文件（{0} 个错误）。请查看消息日志 > History MOD Kit。"
+
+#. Key:	ExportDone
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(577)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(577)
+msgctxt "HistoryModKit,ExportDone"
+msgid "Marker data written to these files in ModFiles:{0}\nTerrain and navmesh are not exported here; Package MOD puts them into the MOD."
+msgstr "已将标记信息写入 ModFiles 中的以下文件：{0}\n地形和 Navmesh 不在此导出，会在 Package MOD 时放入 MOD。"
+
+#. Key:	OpenLevelFirst
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(587)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(587)
+msgctxt "HistoryModKit,OpenLevelFirst"
+msgid "Open a level of your MOD first."
+msgstr "请先打开你的 MOD 的关卡。"
+
+#. Key:	BakeSavesFirst
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(594)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(594)
+msgctxt "HistoryModKit,BakeSavesFirst"
+msgid "Baking saves your level first (the navmesh is written into the saved level). Continue?"
+msgstr "烘焙前会先保存关卡（导航网格会写入保存后的关卡）。是否继续？"
+
+#. Key:	BakeDoneNext
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(600)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(600)
+msgctxt "HistoryModKit,BakeDoneNext"
+msgid "{0}\nRun \"Check This Level\" next."
+msgstr "{0}\n接下来请运行“Check This Level”。"
+
+#. Key:	BakeStarted
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(611)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(611)
+msgctxt "HistoryModKit,BakeStarted"
+msgid "Navmesh baking started. When the progress at the bottom right is gone, save the level (Ctrl+S) and run \"Check This Level\"."
+msgstr "已开始烘焙导航网格。右下角的进度消失后，请保存关卡（Ctrl+S）并运行“Check This Level”。"
+
+#. Key:	TwoWayTransaction
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(619)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(619)
+msgctxt "HistoryModKit,TwoWayTransaction"
+msgid "Make Spot Connections Two-Way"
+msgstr "使据点连接变为双向"
+
+#. Key:	TwoWayDone
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(625)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(625)
+msgctxt "HistoryModKit,TwoWayDone"
+msgid "Added {0} connections; every spot connection is two-way now."
+msgstr "已添加 {0} 条连接；所有据点连接现在都是双向的。"
+
+#. Key:	RoadFromLandscapeTransaction
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(646)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(646)
+msgctxt "HistoryModKit,RoadFromLandscapeTransaction"
+msgid "Make Road Nav from Landscape Splines"
+msgstr "从地形样条生成道路 Navmesh 样条"
+
+#. Key:	RoadFromLandscapeOverwrite
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(650)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(650)
+msgctxt "HistoryModKit,RoadFromLandscapeOverwrite"
+msgid "These road navmesh splines were edited by hand, and their landscape spline has changed since:\n\n{0}\n\nMake them again from the landscape spline (your edits are lost)? No keeps them as they are."
+msgstr "以下道路 Navmesh 样条已被手动修改，之后其地形样条又发生了变化：\n\n{0}\n\n要从地形样条重新生成吗（手动修改会丢失）？选“否”则保持原样。"
+
+#. Key:	RoadFromLandscapeDelete
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(654)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(654)
+msgctxt "HistoryModKit,RoadFromLandscapeDelete"
+msgid "The landscape splines of these road navmesh splines have been deleted:\n\n{0}\n\nDelete these road navmesh splines too?"
+msgstr "以下道路 Navmesh 样条对应的地形样条已被删除：\n\n{0}\n\n也删除这些道路 Navmesh 样条吗？"
+
+#. Key:	RoadFromLandscapeNone
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(661)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(661)
+msgctxt "HistoryModKit,RoadFromLandscapeNone"
+msgid "No landscape spline was found in this level. Draw roads with Landscape mode > Splines first."
+msgstr "此关卡中没有地形样条。请先在地形模式 > 样条中绘制道路。"
+
+#. Key:	RoadFromLandscapeNext
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(662)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(662)
+msgctxt "HistoryModKit,RoadFromLandscapeNext"
+msgid "Bake the navmesh next (History MOD Kit > Bake Navmesh): the roads become NavArea_Default (green with P)."
+msgstr "接下来请烘焙 Navmesh（History MOD Kit > Bake Navmesh），道路会成为 NavArea_Default（按 P 显示为绿色）。"
+
+#. Key:	RoadFromLandscapeDone
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(663)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(663)
+msgctxt "HistoryModKit,RoadFromLandscapeDone"
+msgid "{0}\n\n{1}"
+msgstr "{0}\n\n{1}"
+
+#. Key:	CheckAssetsTitle
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(694)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(694)
+msgctxt "HistoryModKit,CheckAssetsTitle"
+msgid "Check MOD Assets"
+msgstr "检查 MOD 资产"
+
+#. Key:	CheckAssetsHelp
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(708)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(708)
+msgctxt "HistoryModKit,CheckAssetsHelp"
+msgid "Choose the MOD whose assets and JSON files you want to check."
+msgstr "请选择要检查资产和 JSON 文件的 MOD。"
+
+#. Key:	CheckGo
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(716)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(716)
+msgctxt "HistoryModKit,CheckGo"
+msgid "Check"
+msgstr "检查"
+
+#. Key:	PackageTitle
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(782)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(782)
+msgctxt "HistoryModKit,PackageTitle"
+msgid "Package MOD"
+msgstr "打包 MOD"
+
+#. Key:	PackageText
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(788)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(788)
+msgctxt "HistoryModKit,PackageText"
+msgid "Make the finished MOD \"{0}\" for the game.\n\nWhen you press the button, the kit:\n  1. checks the MOD (errors: it lists them and stops here, the editor stays open; warnings only: it asks whether to continue),\n  2. saves your changes (it asks first if something is not saved),\n  3. closes this editor (packaging moves your levels for a while, so they must not be open),\n  4. opens a black window that packages the MOD in 6 steps. This takes a few minutes to tens of minutes.\n\nDone: the window says in green that all 6 steps are finished, and the MOD is in\n      {1}\nStopped: the window shows the step, the reason and what to do next. Your levels are put back as they were.\n\nTo keep working afterwards, open the kit again (History_Game.uproject)."
+msgstr "为游戏制作完成版 MOD“{0}”。\n\n按下按钮后，套件将：\n  1. 检查 MOD（如有错误会列出并在此停止，编辑器不会关闭；只有警告时会询问是否继续），\n  2. 保存你的更改（如有未保存的内容会先询问），\n  3. 关闭此编辑器（打包期间会暂时移动你的关卡，因此不能保持打开），\n  4. 打开一个黑色窗口，分 6 个步骤打包 MOD。需要几分钟到几十分钟。\n\n完成：窗口以绿色显示 6 个步骤全部完成，MOD 位于\n      {1}\n中止：窗口会显示步骤、原因和下一步操作。你的关卡会恢复原样。\n\n之后要继续编辑，请再次打开套件（History_Game.uproject）。"
+
+#. Key:	PackageInstall
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(824)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(824)
+msgctxt "HistoryModKit,PackageInstall"
+msgid "Install to game MOD folder\n(when all 6 steps are finished, the MOD is also copied to {0}. Only the files the kit put there are replaced; it is not copied while the game is running)"
+msgstr "安装到游戏的 MOD 文件夹\n（全部 6 个步骤完成后，也会把 MOD 复制到 {0}。只替换工具包放入的文件；游戏运行时不复制）"
+
+#. Key:	PackageGo
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(835)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(835)
+msgctxt "HistoryModKit,PackageGo"
+msgid "Save, Close the Editor and Package"
+msgstr "保存、关闭编辑器并打包"
+
+#. Key:	PrecheckErrTitle
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(901)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(901)
+msgctxt "HistoryModKit,PrecheckErrTitle"
+msgid "Package MOD: cannot package"
+msgstr "Package MOD：无法打包"
+
+#. Key:	PrecheckWarnTitle
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(901)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(901)
+msgctxt "HistoryModKit,PrecheckWarnTitle"
+msgid "Package MOD: warnings"
+msgstr "Package MOD：警告"
+
+#. Key:	PrecheckErrText
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(926)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(926)
+msgctxt "HistoryModKit,PrecheckErrText"
+msgid "The MOD \"{0}\" cannot be packaged because of the following errors ({1}). Fix them, then choose Package MOD... again. The editor stays open."
+msgstr "由于存在以下错误（{1} 个），无法打包 MOD“{0}”。请修正后再次选择 Package MOD...。编辑器不会关闭。"
+
+#. Key:	PrecheckWarnText
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(927)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(927)
+msgctxt "HistoryModKit,PrecheckWarnText"
+msgid "The MOD \"{0}\" has the following warnings ({1}). Ignore them and continue packaging?"
+msgstr "MOD“{0}”有以下警告（{1} 个）。要忽略它们并继续打包吗？"
+
+#. Key:	PrecheckLevelDone
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(929)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(929)
+msgctxt "HistoryModKit,PrecheckLevelDone"
+msgid "Checked: the MOD's assets and the open level. The list is also in Message Log > History MOD Kit."
+msgstr "已检查：MOD 的资源和当前打开的关卡。此列表也保存在消息日志 > History MOD Kit 中。"
+
+#. Key:	PrecheckLevelNot
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(930)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(930)
+msgctxt "HistoryModKit,PrecheckLevelNot"
+msgid "Checked: the MOD's assets (no level of this MOD is open, so no level was checked here; its levels are checked in step 2 of packaging). The list is also in Message Log > History MOD Kit."
+msgstr "已检查：MOD 的资源（未打开此 MOD 的关卡，因此这里没有检查关卡；关卡会在打包的第 2 步检查）。此列表也保存在消息日志 > History MOD Kit 中。"
+
+#. Key:	PrecheckClose
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(936)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(936)
+msgctxt "HistoryModKit,PrecheckClose"
+msgid "Close"
+msgstr "关闭"
+
+#. Key:	PrecheckContinue
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(944)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(944)
+msgctxt "HistoryModKit,PrecheckContinue"
+msgid "Continue"
+msgstr "继续"
+
+#. Key:	PrecheckCancel
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(949)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(949)
+msgctxt "HistoryModKit,PrecheckCancel"
+msgid "Cancel"
+msgstr "取消"
+
+#. Key:	ModGone
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(982)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitEditorModule.cpp(982)
+msgctxt "HistoryModKit,ModGone"
+msgid "The MOD \"{0}\" is no longer in the kit (its ModFiles folder is missing). Nothing was packaged."
+msgstr "MOD“{0}”已不在套件中（缺少其 ModFiles 文件夹）。未打包任何内容。"
+
+#. Key:	MakeBattlementsTx
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitTools.cpp(5996)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitTools.cpp(5996)
+msgctxt "HistoryModKit,MakeBattlementsTx"
+msgid "Make Battlements"
+msgstr "设为城垛"
+
+#. Key:	BakingOf
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitWorkspace.cpp(202)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitWorkspace.cpp(202)
+msgctxt "HistoryModKit,BakingOf"
+msgid "Baking the navmesh of {0}"
+msgstr "正在烘焙 {0} 的导航网格"
+
+#. Key:	BakeStep1
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitWorkspace.cpp(227)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitWorkspace.cpp(227)
+msgctxt "HistoryModKit,BakeStep1"
+msgid "Loading the level as a sublevel"
+msgstr "正在将关卡作为子关卡加载"
+
+#. Key:	BakeStep2
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitWorkspace.cpp(266)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitWorkspace.cpp(266)
+msgctxt "HistoryModKit,BakeStep2"
+msgid "Building the navmesh"
+msgstr "正在构建导航网格"
+
+#. Key:	BakeStep3
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitWorkspace.cpp(309)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitWorkspace.cpp(309)
+msgctxt "HistoryModKit,BakeStep3"
+msgid "Saving the level"
+msgstr "正在保存关卡"
+
+#. Key:	BakeStep4
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitWorkspace.cpp(336)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/HistoryModKitWorkspace.cpp(336)
+msgctxt "HistoryModKit,BakeStep4"
+msgid "Opening the level again"
+msgstr "正在重新打开关卡"
+
+#. Key:	DHuman
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1000)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1000)
+msgctxt "HistoryModLookEditor,DHuman"
+msgid "Drop a mesh or choose a .glb"
+msgstr "拖放网格体或选择 .glb"
+
+#. Key:	DWeapon
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1001)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1001)
+msgctxt "HistoryModLookEditor,DWeapon"
+msgid "Drop a mesh or choose a .glb"
+msgstr "拖放网格体或选择 .glb"
+
+#. Key:	DShield
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1002)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1002)
+msgctxt "HistoryModLookEditor,DShield"
+msgid "Drop a mesh or choose a .glb"
+msgstr "拖放网格体或选择 .glb"
+
+#. Key:	DHair
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1003)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1003)
+msgctxt "HistoryModLookEditor,DHair"
+msgid "Drop a Skeletal Mesh or choose a .glb (History body bones), or type a base hair name below"
+msgstr "拖放 Skeletal Mesh 或选择 .glb（History 身体骨骼），或在下方输入本体发型名称"
+
+#. Key:	DVehicle
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1004)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1004)
+msgctxt "HistoryModLookEditor,DVehicle"
+msgid "Drop a Static Mesh or choose a .glb without bones (front = +Y)"
+msgstr "拖放 Static Mesh 或选择无骨骼的 .glb（前方 = +Y）"
+
+#. Key:	DOwn
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1005)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1005)
+msgctxt "HistoryModLookEditor,DOwn"
+msgid "Drop a Skeletal Mesh (its own skeleton)"
+msgstr "拖放 Skeletal Mesh（自有骨架）"
+
+#. Key:	DAnim
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1006)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1006)
+msgctxt "HistoryModLookEditor,DAnim"
+msgid "Drop an Animation Sequence"
+msgstr "拖放 Animation Sequence"
+
+#. Key:	DData
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1007)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1007)
+msgctxt "HistoryModLookEditor,DData"
+msgid "Drop the AI skill data asset (DA_AISkills)"
+msgstr "拖放 AI 技能数据资产（DA_AISkills）"
+
+#. Key:	DDefault
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1008)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1008)
+msgctxt "HistoryModLookEditor,DDefault"
+msgid "Drop an asset"
+msgstr "拖放资产"
+
+#. Key:	Missing
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1032)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1032)
+msgctxt "HistoryModLookEditor,Missing"
+msgid "?"
+msgstr "?"
+
+#. Key:	MissingTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1032)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1032)
+msgctxt "HistoryModLookEditor,MissingTip"
+msgid "Not found: {0}"
+msgstr "未找到：{0}"
+
+#. Key:	GlbOutside
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1057)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1057)
+msgctxt "HistoryModLookEditor,GlbOutside"
+msgid "Put the .glb inside the MOD folder first:\n{0}\n(sub-folders such as Meshes/ are fine)."
+msgstr "请先把 .glb 放到 MOD 文件夹中：\n{0}\n（也可以放在 Meshes/ 等子文件夹中）。"
+
+#. Key:	TypeOther
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1102)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1102)
+msgctxt "HistoryModLookEditor,TypeOther"
+msgid "Now uses \"{0}\". Ticking moves it to this template."
+msgstr "当前使用“{0}”。勾选后将改用此模板。"
+
+#. Key:	UsedBy
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1110)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1110)
+msgctxt "HistoryModLookEditor,UsedBy"
+msgid "Soldier types that use this template"
+msgstr "使用此模板的兵种"
+
+#. Key:	UsedByHint
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1111)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1111)
+msgctxt "HistoryModLookEditor,UsedByHint"
+msgid "Saved as SoldierLookOverride in the MOD's DT_SoldierTypeList JSON (Json/DT_SoldierTypeList.json when the type is not in any file yet). A type uses one template."
+msgstr "保存为 MOD 的 DT_SoldierTypeList JSON 中的 SoldierLookOverride（若该兵种尚未出现在任何文件中，则保存到 Json/DT_SoldierTypeList.json）。一个兵种只使用一个模板。"
+
+#. Key:	HorseHint
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1122)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1122)
+msgctxt "HistoryModLookEditor,HorseHint"
+msgid "For cavalry types (騎兵 / 銃騎兵). Borrow another cavalry's horse with From, or drop your own horse (its own skeleton; Idle is then required). .glb cannot be used."
+msgstr "用于骑兵兵种（騎兵 / 銃騎兵）。用 From 借用其他骑兵的马，或拖放你自己的马（自有骨架；此时必须有 Idle）。不能使用 .glb。"
+
+#. Key:	HorseFrom
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1126)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1126)
+msgctxt "HistoryModLookEditor,HorseFrom"
+msgid "Borrow the horse of (From)"
+msgstr "借用马匹的来源（From）"
+
+#. Key:	NotInMod
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(113)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(113)
+msgctxt "HistoryModLookEditor,NotInMod"
+msgid "Only assets of this MOD (/{0}/...) can be used. Borrow the base game's looks with From."
+msgstr "只能使用此 MOD 的资产（/{0}/...）。借用本体游戏的外观请使用 From。"
+
+#. Key:	HorseMesh
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1130)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1130)
+msgctxt "HistoryModLookEditor,HorseMesh"
+msgid "Own horse mesh"
+msgstr "自有马匹网格体"
+
+#. Key:	Horse
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1133)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1133)
+msgctxt "HistoryModLookEditor,Horse"
+msgid "Horse"
+msgstr "马"
+
+#. Key:	CreatureHint
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1140)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1140)
+msgctxt "HistoryModLookEditor,CreatureHint"
+msgid "A non-human soldier (wolf, giant ...) on its own skeleton. Replaces the parts above; strength and movement stay those of the soldier type. Idle is required. .glb cannot be used."
+msgstr "使用自有骨架的非人类士兵（狼、巨人等）。替换上面的部件；强度和移动仍为该兵种的数值。必须有 Idle。不能使用 .glb。"
+
+#. Key:	CreatureMesh
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1141)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1141)
+msgctxt "HistoryModLookEditor,CreatureMesh"
+msgid "Creature mesh"
+msgstr "生物网格体"
+
+#. Key:	Creature
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1144)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1144)
+msgctxt "HistoryModLookEditor,Creature"
+msgid "Creature (non-human soldier)"
+msgstr "生物（非人类士兵）"
+
+#. Key:	Attack
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1154)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1154)
+msgctxt "HistoryModLookEditor,Attack"
+msgid "Attack skill"
+msgstr "攻击技能"
+
+#. Key:	AttackHint
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1155)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1155)
+msgctxt "HistoryModLookEditor,AttackHint"
+msgid "Choose one of the base game's attack skills (Config/HistoryModKit/AttackSkills.json). None = the soldier type's own attack. A MOD's own skill asset cannot be used."
+msgstr "从本体游戏的攻击技能中选择一个（Config/HistoryModKit/AttackSkills.json）。无 = 该兵种自身的攻击。不能使用 MOD 自有的技能资产。"
+
+#. Key:	SkillNone
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1177)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1177)
+msgctxt "HistoryModLookEditor,SkillNone"
+msgid "(none: the soldier type's own)"
+msgstr "（无：该兵种自身的）"
+
+#. Key:	SkillNone2
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1184)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1184)
+msgctxt "HistoryModLookEditor,SkillNone2"
+msgid "(none: the soldier type's own)"
+msgstr "（无：该兵种自身的）"
+
+#. Key:	VehicleHint
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1188)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1188)
+msgctxt "HistoryModLookEditor,VehicleHint"
+msgid "Vehicle: the body of a cannon, cannon tank or airship (types with a cannon only). Shown at the size you made it, front = +Y; wheels and propellers of the base model are hidden."
+msgstr "攻城器械：大炮、炮战车或飞艇的车身（仅限有大炮的兵种）。按你制作的尺寸显示，前方 = +Y；本体模型的车轮和螺旋桨会被隐藏。"
+
+#. Key:	Vehicle
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1189)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1189)
+msgctxt "HistoryModLookEditor,Vehicle"
+msgid "Vehicle body"
+msgstr "攻城器械车身"
+
+#. Key:	AttackVehicle
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1191)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1191)
+msgctxt "HistoryModLookEditor,AttackVehicle"
+msgid "Attack skill / vehicle"
+msgstr "攻击技能 / 攻城器械"
+
+#. Key:	Rate
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1242)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1242)
+msgctxt "HistoryModLookEditor,Rate"
+msgid "Rate"
+msgstr "速率"
+
+#. Key:	Start
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1243)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1243)
+msgctxt "HistoryModLookEditor,Start"
+msgid "Start"
+msgstr "开始"
+
+#. Key:	Duration
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1244)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1244)
+msgctxt "HistoryModLookEditor,Duration"
+msgid "Duration"
+msgstr "时长"
+
+#. Key:	ClearA
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1250)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1250)
+msgctxt "HistoryModLookEditor,ClearA"
+msgid "Clear"
+msgstr "清除"
+
+#. Key:	TimingHint
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1258)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1258)
+msgctxt "HistoryModLookEditor,TimingHint"
+msgid "Rate = speed (1 = as made). Start / Duration = seconds to play from / for (0 = from the start / to the end)."
+msgstr "速率 = 速度（1 = 原始速度）。开始 / 时长 = 从第几秒开始播放 / 播放几秒（0 = 从头开始 / 播放到结尾）。"
+
+#. Key:	Gone2
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1268)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1268)
+msgctxt "HistoryModLookEditor,Gone2"
+msgid "This row no longer exists."
+msgstr "此行已不存在。"
+
+#. Key:	FaceHint
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1281)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1281)
+msgctxt "HistoryModLookEditor,FaceHint"
+msgid "Every character with this face gets this look, on the field and on the battlefield (players and generals). Faces without a row keep their look."
+msgstr "拥有此面孔的所有人物，在野外和战场上（玩家和武将）都会使用此外观。没有行的面孔保持原有外观。"
+
+#. Key:	ChangeFace
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1285)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1285)
+msgctxt "HistoryModLookEditor,ChangeFace"
+msgid "Change face..."
+msgstr "更换面孔..."
+
+#. Key:	FaceTaken
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1291)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1291)
+msgctxt "HistoryModLookEditor,FaceTaken"
+msgid "That face already has a row."
+msgstr "该面孔已有一行。"
+
+#. Key:	Hair
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1304)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1304)
+msgctxt "HistoryModLookEditor,Hair"
+msgid "Hair"
+msgstr "头发"
+
+#. Key:	BaseHair
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1312)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1312)
+msgctxt "HistoryModLookEditor,BaseHair"
+msgid "Base game hair: {0}"
+msgstr "本体发型：{0}"
+
+#. Key:	HairMesh
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1313)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1313)
+msgctxt "HistoryModLookEditor,HairMesh"
+msgid "Hair mesh"
+msgstr "头发网格体"
+
+#. Key:	BaseHairName
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1319)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1319)
+msgctxt "HistoryModLookEditor,BaseHairName"
+msgid "or a base game hair name"
+msgstr "或本体发型名称"
+
+#. Key:	BaseHairHint
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1325)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1325)
+msgctxt "HistoryModLookEditor,BaseHairHint"
+msgid "e.g. SM_Hair_F_01"
+msgstr "例如 SM_Hair_F_01"
+
+#. Key:	WrongClass
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(133)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(133)
+msgctxt "HistoryModLookEditor,WrongClass"
+msgid "This slot takes {0}."
+msgstr "此栏位使用 {0}。"
+
+#. Key:	HairHint
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1343)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1343)
+msgctxt "HistoryModLookEditor,HairHint"
+msgid "Your own mesh: hair and hood together, on the History body bones (worn in place of the base hair). Meshes/Empty.glb = no hair or hood."
+msgstr "自己的网格体：头发和兜帽合在一起，绑定到 History 身体骨骼（替换本体的头发戴上）。Meshes/Empty.glb = 不要头发和兜帽。"
+
+#. Key:	HairColor
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1345)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1345)
+msgctxt "HistoryModLookEditor,HairColor"
+msgid "Hair colour (base game hair only)"
+msgstr "头发颜色（仅限本体发型）"
+
+#. Key:	ColorHint
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1374)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1374)
+msgctxt "HistoryModLookEditor,ColorHint"
+msgid "#RRGGBB"
+msgstr "#RRGGBB"
+
+#. Key:	BadColor
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1381)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1381)
+msgctxt "HistoryModLookEditor,BadColor"
+msgid "Write the colour as #RRGGBB (e.g. #5A3A22)."
+msgstr "请将颜色写成 #RRGGBB（例如 #5A3A22）。"
+
+#. Key:	HairColorHint
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1391)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1391)
+msgctxt "HistoryModLookEditor,HairColorHint"
+msgid "With your own hair mesh the colour is not used: colour the mesh's own material instead."
+msgstr "使用自有头发网格体时不使用此颜色：请改为给网格体自身的材质上色。"
+
+#. Key:	UnitParts
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1397)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1397)
+msgctxt "HistoryModLookEditor,UnitParts"
+msgid "Parts"
+msgstr "部件"
+
+#. Key:	UnitPartsHint
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1398)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1398)
+msgctxt "HistoryModLookEditor,UnitPartsHint"
+msgid "Empty slots keep the character's own parts. Head replaces the head and neck (the face); its material is the skin."
+msgstr "空栏位保留该人物自身的部件。头部会替换头部和颈部（面部）；其材质即为皮肤。"
+
+#. Key:	FaceUsed
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1471)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1471)
+msgctxt "HistoryModLookEditor,FaceUsed"
+msgid "Already has a row"
+msgstr "已有一行"
+
+#. Key:	PickFaceTitle
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1481)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1481)
+msgctxt "HistoryModLookEditor,PickFaceTitle"
+msgid "Choose a face"
+msgstr "选择面孔"
+
+#. Key:	FaceFilter
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1486)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1486)
+msgctxt "HistoryModLookEditor,FaceFilter"
+msgid "Filter by name (e.g. Unit_W_C_F)"
+msgstr "按名称筛选（例如 Unit_W_C_F）"
+
+#. Key:	EmptyName
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1520)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1520)
+msgctxt "HistoryModLookEditor,EmptyName"
+msgid "A template has no name."
+msgstr "有一个模板没有名称。"
+
+#. Key:	TabLabel
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1580)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1580)
+msgctxt "HistoryModLookEditor,TabLabel"
+msgid "Look Template Editor"
+msgstr "外观模板编辑器"
+
+#. Key:	TabLabel2
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1584)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(1584)
+msgctxt "HistoryModLookEditor,TabLabel2"
+msgid "Look Template Editor"
+msgstr "外观模板编辑器"
+
+#. Key:	Add
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(242)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(242)
+msgctxt "HistoryModLookEditor,Add"
+msgid "Add"
+msgstr "添加"
+
+#. Key:	Duplicate
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(243)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(243)
+msgctxt "HistoryModLookEditor,Duplicate"
+msgid "Duplicate"
+msgstr "复制"
+
+#. Key:	Delete
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(244)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(244)
+msgctxt "HistoryModLookEditor,Delete"
+msgid "Delete"
+msgstr "删除"
+
+#. Key:	Issues
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(260)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(260)
+msgctxt "HistoryModLookEditor,Issues"
+msgid "Check results (shown after Save or Check)"
+msgstr "检查结果（在 Save 或 Check 后显示）"
+
+#. Key:	Mod
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(410)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(410)
+msgctxt "HistoryModLookEditor,Mod"
+msgid "MOD"
+msgstr "MOD"
+
+#. Key:	NoMod
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(422)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(422)
+msgctxt "HistoryModLookEditor,NoMod"
+msgid "(no MOD: make one with New MOD...)"
+msgstr "（没有 MOD：请用 New MOD... 创建）"
+
+#. Key:	TabSoldier
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(430)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(430)
+msgctxt "HistoryModLookEditor,TabSoldier"
+msgid "Soldier templates (SoldierLookTemplate.json)"
+msgstr "士兵模板（SoldierLookTemplate.json）"
+
+#. Key:	TabUnit
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(437)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(437)
+msgctxt "HistoryModLookEditor,TabUnit"
+msgid "Named characters (UnitLookTemplate.json)"
+msgstr "有名字的人物（UnitLookTemplate.json）"
+
+#. Key:	Save
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(445)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(445)
+msgctxt "HistoryModLookEditor,Save"
+msgid "Save"
+msgstr "保存"
+
+#. Key:	SaveDirty
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(445)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(445)
+msgctxt "HistoryModLookEditor,SaveDirty"
+msgid "Save *"
+msgstr "保存 *"
+
+#. Key:	SaveTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(446)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(446)
+msgctxt "HistoryModLookEditor,SaveTip"
+msgid "Writes the JSON files into the MOD folder (ModFiles), then checks them"
+msgstr "将 JSON 文件写入 MOD 文件夹（ModFiles），然后进行检查"
+
+#. Key:	Check
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(452)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(452)
+msgctxt "HistoryModLookEditor,Check"
+msgid "Check"
+msgstr "检查"
+
+#. Key:	CheckTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(453)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(453)
+msgctxt "HistoryModLookEditor,CheckTip"
+msgid "Runs the kit's check on the saved files (same as Check MOD Assets, look items only)"
+msgstr "对已保存的文件运行套件检查（与 Check MOD Assets 相同，仅外观项目）"
+
+#. Key:	Revert
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(459)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(459)
+msgctxt "HistoryModLookEditor,Revert"
+msgid "Reload"
+msgstr "重新加载"
+
+#. Key:	RevertTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(460)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(460)
+msgctxt "HistoryModLookEditor,RevertTip"
+msgid "Reads the files again (unsaved changes are lost)"
+msgstr "重新读取文件（未保存的更改将丢失）"
+
+#. Key:	OpenFolder
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(466)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(466)
+msgctxt "HistoryModLookEditor,OpenFolder"
+msgid "Open MOD Folder"
+msgstr "打开 MOD 文件夹"
+
+#. Key:	Unsaved
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(482)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(482)
+msgctxt "HistoryModLookEditor,Unsaved"
+msgid "There are unsaved changes. Save them?"
+msgstr "有未保存的更改。是否保存？"
+
+#. Key:	ListSoldiers
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(531)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(531)
+msgctxt "HistoryModLookEditor,ListSoldiers"
+msgid "Templates"
+msgstr "模板"
+
+#. Key:	ListUnits
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(531)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(531)
+msgctxt "HistoryModLookEditor,ListUnits"
+msgid "Characters (by face)"
+msgstr "人物（按面孔）"
+
+#. Key:	DeleteQ
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(620)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(620)
+msgctxt "HistoryModLookEditor,DeleteQ"
+msgid "Delete \"{0}\"? (The file changes when you Save.)"
+msgstr "删除“{0}”？（保存时文件才会更改。）"
+
+#. Key:	NoModBody
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(651)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(651)
+msgctxt "HistoryModLookEditor,NoModBody"
+msgid "There is no MOD yet. Make one with History MOD Kit > New MOD... (choose \"Character / soldier looks\")."
+msgstr "还没有 MOD。请用 History MOD Kit > New MOD... 创建（选择“Character / soldier looks”）。"
+
+#. Key:	PickUnit
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(657)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(657)
+msgctxt "HistoryModLookEditor,PickUnit"
+msgid "Choose a character on the left, or press Add and choose a face. One row = one face; the look is used on the field and on the battlefield."
+msgstr "在左侧选择一个人物，或按“添加”并选择面孔。一行 = 一张面孔；外观在野外和战场上都会使用。"
+
+#. Key:	PickSoldier
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(658)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(658)
+msgctxt "HistoryModLookEditor,PickSoldier"
+msgid "Choose a template on the left, or press Add. A template is a set of parts; then tick the soldier types that use it."
+msgstr "在左侧选择一个模板，或按“添加”。模板是一组部件；然后勾选使用它的兵种。"
+
+#. Key:	Gone
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(690)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(690)
+msgctxt "HistoryModLookEditor,Gone"
+msgid "This row no longer exists."
+msgstr "此行已不存在。"
+
+#. Key:	TName
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(700)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(700)
+msgctxt "HistoryModLookEditor,TName"
+msgid "Template name"
+msgstr "模板名称"
+
+#. Key:	TNameTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(704)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(704)
+msgctxt "HistoryModLookEditor,TNameTip"
+msgid "Shared by every MOD, so start it with your MOD name"
+msgstr "所有 MOD 共用，因此请以你的 MOD 名称开头"
+
+#. Key:	RenameFail
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(710)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(710)
+msgctxt "HistoryModLookEditor,RenameFail"
+msgid "That name is empty or already used."
+msgstr "该名称为空或已被使用。"
+
+#. Key:	From
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(713)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(713)
+msgctxt "HistoryModLookEditor,From"
+msgid "Borrow the look of (From)"
+msgstr "借用外观的来源（From）"
+
+#. Key:	FromHint
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(719)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(719)
+msgctxt "HistoryModLookEditor,FromHint"
+msgid "From: the soldier keeps that base soldier's parts, and only the slots you fill below are replaced (weapons are not borrowed). Empty slots = the original look of the soldier type."
+msgstr "From：士兵保留该本体士兵的部件，只替换你在下面填写的栏位（不借用武器）。空栏位 = 该兵种的原始外观。"
+
+#. Key:	CreatureOn
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(727)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(727)
+msgctxt "HistoryModLookEditor,CreatureOn"
+msgid "This template has a Creature, so the parts below are not used in the game (the creature replaces the whole soldier)."
+msgstr "此模板设有 Creature，因此下面的部件不会在游戏中使用（生物会替换整个士兵）。"
+
+#. Key:	PartsFor
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(735)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(735)
+msgctxt "HistoryModLookEditor,PartsFor"
+msgid "Parts for"
+msgstr "部件适用于"
+
+#. Key:	GAll
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(736)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(736)
+msgctxt "HistoryModLookEditor,GAll"
+msgid "Everyone"
+msgstr "所有人"
+
+#. Key:	GMale
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(737)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(737)
+msgctxt "HistoryModLookEditor,GMale"
+msgid "Men only"
+msgstr "仅男性"
+
+#. Key:	GFemale
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(738)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(738)
+msgctxt "HistoryModLookEditor,GFemale"
+msgid "Women only"
+msgstr "仅女性"
+
+#. Key:	GenderHint
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(742)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(742)
+msgctxt "HistoryModLookEditor,GenderHint"
+msgid "\"Men only\" / \"Women only\" parts win over \"Everyone\" for that gender."
+msgstr "“仅男性”/“仅女性”的部件对相应性别优先于“所有人”。"
+
+#. Key:	FromNone
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(782)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(782)
+msgctxt "HistoryModLookEditor,FromNone"
+msgid "(none)"
+msgstr "（无）"
+
+#. Key:	PickType
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(791)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(791)
+msgctxt "HistoryModLookEditor,PickType"
+msgid "Choose..."
+msgstr "选择..."
+
+#. Key:	PartsGuide
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(811)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(811)
+msgctxt "HistoryModLookEditor,PartsGuide"
+msgid "To fill a slot: drop a Skeletal Mesh with the History body bones (the same bones as HistoryBody_Reference.glb) on a body part, or choose a .glb file in the MOD folder with \".glb...\". Weapon and Shield take a Static Mesh or a .glb without bones. Materials (optional): drop a material on a slot only where you want to replace the mesh's own material; (original) keeps the mesh's own material and Clear goes back to it."
+msgstr "填充栏位：将带有 History 本体骨骼（与 HistoryBody_Reference.glb 相同的骨骼）的 Skeletal Mesh 拖放到身体部件上，或用“.glb...”选择 MOD 文件夹中的 .glb 文件。武器和盾牌使用 Static Mesh 或无骨骼的 .glb。材质（可选）：只在想替换网格体自身材质的栏位上拖放材质；（original）保留网格体自身的材质，Clear 恢复原样。"
+
+#. Key:	PHead
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(827)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(827)
+msgctxt "HistoryModLookEditor,PHead"
+msgid "Head (head and neck; skin = its material)"
+msgstr "头部（头部和颈部；皮肤 = 其材质）"
+
+#. Key:	PHelmet
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(828)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(828)
+msgctxt "HistoryModLookEditor,PHelmet"
+msgid "Helmet"
+msgstr "头盔"
+
+#. Key:	PChest
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(829)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(829)
+msgctxt "HistoryModLookEditor,PChest"
+msgid "Chest"
+msgstr "胸甲"
+
+#. Key:	PPants
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(830)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(830)
+msgctxt "HistoryModLookEditor,PPants"
+msgid "Pants"
+msgstr "裤子"
+
+#. Key:	PBoots
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(831)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(831)
+msgctxt "HistoryModLookEditor,PBoots"
+msgid "Boots"
+msgstr "靴子"
+
+#. Key:	PHands
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(832)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(832)
+msgctxt "HistoryModLookEditor,PHands"
+msgid "Hands"
+msgstr "手部"
+
+#. Key:	PArms
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(833)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(833)
+msgctxt "HistoryModLookEditor,PArms"
+msgid "Arms"
+msgstr "手臂"
+
+#. Key:	PCape
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(834)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(834)
+msgctxt "HistoryModLookEditor,PCape"
+msgid "Cape"
+msgstr "披风"
+
+#. Key:	PWeapon
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(835)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(835)
+msgctxt "HistoryModLookEditor,PWeapon"
+msgid "Weapon (boneless; on archers this is the bow; a Muzzle socket = where shots start)"
+msgstr "武器（无骨骼；弓兵为弓；Muzzle 插槽 = 射击起点）"
+
+#. Key:	PShield
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(836)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(836)
+msgctxt "HistoryModLookEditor,PShield"
+msgid "Shield"
+msgstr "盾牌"
+
+#. Key:	Glb
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(854)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(854)
+msgctxt "HistoryModLookEditor,Glb"
+msgid ".glb..."
+msgstr ".glb..."
+
+#. Key:	GlbTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(855)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(855)
+msgctxt "HistoryModLookEditor,GlbTip"
+msgid "Use a .glb file in the MOD folder (ModFiles) instead of an asset"
+msgstr "使用 MOD 文件夹（ModFiles）中的 .glb 文件代替资产"
+
+#. Key:	Clear
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(868)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(868)
+msgctxt "HistoryModLookEditor,Clear"
+msgid "Clear"
+msgstr "清除"
+
+#. Key:	GlbFile
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(877)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(877)
+msgctxt "HistoryModLookEditor,GlbFile"
+msgid ".glb: {0}"
+msgstr ".glb：{0}"
+
+#. Key:	MatHint
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(932)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(932)
+msgctxt "HistoryModLookEditor,MatHint"
+msgid "Materials (optional):"
+msgstr "材质（可选）："
+
+#. Key:	MatTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(943)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(943)
+msgctxt "HistoryModLookEditor,MatTip"
+msgid "Slot {0} {1}\n{2}"
+msgstr "插槽 {0} {1}\n{2}"
+
+#. Key:	MatOwn
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(944)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(944)
+msgctxt "HistoryModLookEditor,MatOwn"
+msgid "(the mesh's own material)"
+msgstr "（网格体自身的材质）"
+
+#. Key:	MatSlotN
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(970)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(970)
+msgctxt "HistoryModLookEditor,MatSlotN"
+msgid "Slot {0}"
+msgstr "插槽 {0}"
+
+#. Key:	MatOwnShort
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(976)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(976)
+msgctxt "HistoryModLookEditor,MatOwnShort"
+msgid "(original)"
+msgstr "（原始）"
+
+#. Key:	MatX
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(982)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(982)
+msgctxt "HistoryModLookEditor,MatX"
+msgid "Clear"
+msgstr "清除"
+
+#. Key:	MatXTip
+#. SourceLocation:	Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(982)
+#: Plugins/HistoryModKit/Source/HistoryModKitEditor/Private/SHistoryModLookEditor.cpp(982)
+msgctxt "HistoryModLookEditor,MatXTip"
+msgid "Back to the mesh's own material"
+msgstr "恢复为网格体自身的材质"
+

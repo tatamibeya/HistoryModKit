@@ -1,0 +1,49 @@
+[
+  {
+    "RowName": "MyMod_HeavyInfantry",
+    "Looks": {
+      "From": "ルシュ歩兵",
+      "Parts": {
+        "Helmet": { "Mesh": "/MyMod/Armor/SK_MyHelm.SK_MyHelm", "Materials": ["", "/MyMod/Armor/MI_MyHelm.MI_MyHelm"] },
+        "Chest": { "Mesh": "Meshes/Chest.glb" },
+        "Weapon": { "Mesh": "/MyMod/Weapons/SM_MySword.SM_MySword" }
+      },
+      "Female": { "Parts": { "Chest": { "Mesh": "Meshes/Chest_F.glb" } } }
+    }
+  },
+  {
+    "RowName": "MyMod_Cavalry",
+    "Looks": { "From": "ルシュ騎兵" },
+    "Horse": {
+      "Mesh": "/MyMod/Horse/SKM_MyHorse.SKM_MyHorse",
+      "Anims": {
+        "Idle": { "Anim": "/MyMod/Horse/A_Idle.A_Idle" },
+        "Walk": { "Anim": "/MyMod/Horse/A_Walk.A_Walk" },
+        "Run": { "Anim": "/MyMod/Horse/A_Run.A_Run", "Rate": 1.1 },
+        "Death": { "Anim": "/MyMod/Horse/A_Death.A_Death" }
+      }
+    }
+  },
+  {
+    "RowName": "MyMod_HorseArcher",
+    "Horse": { "From": "ルシュ騎兵" },
+    "AttackSkill": "/MyMod/AI/DA_MyArrows.DA_MyArrows"
+  },
+  {
+    "RowName": "MyMod_Wolf",
+    "Creature": {
+      "Mesh": "/MyMod/Wolf/SKM_Wolf.SKM_Wolf",
+      "Anims": {
+        "Idle": { "Anim": "/MyMod/Wolf/A_Idle.A_Idle" },
+        "Move": { "Anim": "/MyMod/Wolf/A_Run.A_Run" },
+        "Attack": { "Anim": "/MyMod/Wolf/A_Bite.A_Bite", "Start": 0.1, "Duration": 0.8 },
+        "Hurt": { "Anim": "/MyMod/Wolf/A_Hurt.A_Hurt" },
+        "Death": { "Anim": "/MyMod/Wolf/A_Death.A_Death" }
+      }
+    }
+  },
+  {
+    "RowName": "MyMod_Tank",
+    "Vehicle": { "Mesh": "Meshes/Tank.glb" }
+  }
+]

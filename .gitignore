@@ -1,0 +1,53 @@
+# Unreal generated / local
+Saved/
+Intermediate/
+DerivedDataCache/
+ModOutput/
+Releases/
+.vs/
+*.sln
+*.bak
+*.pdb
+
+# Project-level build receipts and logs (generated; contain local info). Plugin binaries are kept.
+/Binaries/
+/Build/
+
+# Only the kit plugin is tracked (test MODs and authors' MODs are excluded)
+Plugins/*
+!Plugins/HistoryModKit/
+!Plugins/glTFRuntime/
+Plugins/HistoryModKit/Intermediate/
+Plugins/HistoryModKit/Saved/
+# glTFRuntime (MIT, see NOTICE.md): the kit previews and checks spot looks (.glb) with the same loader as the game
+Plugins/glTFRuntime/Intermediate/
+Plugins/glTFRuntime/Saved/
+
+# Internal
+Scripts/Tests/
+BUILD_REPORT.md
+
+# Personal / local settings and logs
+*.log
+*.user
+*.suo
+*.local.ini
+.*/
+!.gitignore
+
+# Content: only the kit's copies of the game's own assets are tracked (see NOTICE.md); anything else under Content/ stays local
+/Content/*
+!/Content/_MyContents/
+/Content/_MyContents/*
+!/Content/_MyContents/Environment/
+/Content/_MyContents/Environment/*
+!/Content/_MyContents/Environment/PhysMaterial/
+/Content/_MyContents/Environment/PhysMaterial/*
+!/Content/_MyContents/Environment/PhysMaterial/PM_CanDash.uasset
+!/Content/_MyContents/Materials/
+/Content/_MyContents/Materials/*
+!/Content/_MyContents/Materials/MPC/
+/Content/_MyContents/Materials/MPC/*
+!/Content/_MyContents/Materials/MPC/DitherMatParamCollection.uasset
+!/Content/_MyContents/Materials/MPC/MyLandscapeMatParamCollection.uasset
+!/Content/_MyContents/Materials/MPC/MyMaterialParamCollection.uasset

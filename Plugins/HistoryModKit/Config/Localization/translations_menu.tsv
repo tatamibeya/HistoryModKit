@@ -1,0 +1,106 @@
+key	ja	zh-Hans	zh-Hant
+HistoryModKit,ModChoice	MOD	MOD	MOD
+HistoryModKit,ModChoiceTip	使う MOD。レベルの無い MOD（見た目だけ）もここで選べます	要使用的 MOD。没有关卡的 MOD（仅外观）也可以在这里选择	要使用的 MOD。沒有關卡的 MOD（僅外觀）也可以在這裡選擇
+HistoryModKit,SelectAssetTip	このアセットをコンテンツブラウザで選びます	在内容浏览器中选择此资产	在內容瀏覽器中選取此資產
+HistoryModKit,CWorld	大陸	大陆	大陸
+HistoryModKit,CWorldTip	大陸のひな形を /<MOD>/Maps/<MOD>_World に写します	将大陆模板复制到 /<MOD>/Maps/<MOD>_World	將大陸範本複製到 /<MOD>/Maps/<MOD>_World
+HistoryModKit,CField	戦場: 野戦	战场：野战	戰場：野戰
+HistoryModKit,CFieldTip	野戦の戦場のひな形を /<MOD>/Maps/<MOD>_Field に写します	将野战战场模板复制到 /<MOD>/Maps/<MOD>_Field	將野戰戰場範本複製到 /<MOD>/Maps/<MOD>_Field
+HistoryModKit,CTown	戦場: 街・城	战场：城市 / 城池	戰場：城市 / 城池
+HistoryModKit,CTownTip	城壁のある街のひな形を /<MOD>/Maps/<MOD>_CityCastle に写します	将带城墙的城市模板复制到 /<MOD>/Maps/<MOD>_CityCastle	將有城牆的城市範本複製到 /<MOD>/Maps/<MOD>_CityCastle
+HistoryModKit,CVillage	戦場: 村	战场：村庄	戰場：村莊
+HistoryModKit,CVillageTip	村のひな形を /<MOD>/Maps/<MOD>_Village に写します	将村庄模板复制到 /<MOD>/Maps/<MOD>_Village	將村莊範本複製到 /<MOD>/Maps/<MOD>_Village
+HistoryModKit,CLooks	人物・兵士の見た目	人物 / 士兵外观	人物 / 士兵外觀
+HistoryModKit,CLooksTip	部品を取り込むための、History 本体の骨格の MOD 用の写し（骨71本、HistoryBody_Reference.glb と同じ。アセット /<MOD>/Mannequin/UE4_Mannequin_Skeleton）を足します	添加 History 本体骨架的 MOD 专用副本（71 根骨骼，与 HistoryBody_Reference.glb 相同；资产 /<MOD>/Mannequin/UE4_Mannequin_Skeleton），用于导入部件	新增 History 本體骨架的 MOD 專用副本（71 根骨骼，與 HistoryBody_Reference.glb 相同；資產 /<MOD>/Mannequin/UE4_Mannequin_Skeleton），用於匯入部件
+HistoryModKit,NewModTitle	新しい MOD	新建 MOD	新增 MOD
+HistoryModKit,AddTitle	MOD {0} に足す	添加到 MOD {0}	新增到 MOD {0}
+HistoryModKit,NewModHelp	MOD 名（英字・数字・_、例 Author_HillField）。あとから変えられません。	MOD 名称（字母、数字和 _，例如 Author_HillField）。之后无法更改。	MOD 名稱（字母、數字和 _，例如 Author_HillField）。之後無法變更。
+HistoryModKit,NewModHint	Author_ModName	Author_ModName	Author_ModName
+HistoryModKit,ContentsHelp	何を作りますか？ 選んだひな形だけを MOD に写します（あとから「Add to This MOD」で足せます）。	要制作什么？套件只会把你选择的模板复制到 MOD 中（之后可以用“Add to This MOD”添加）。	要製作什麼？套件只會把你選擇的範本複製到 MOD 中（之後可以用「Add to This MOD」新增）。
+HistoryModKit,Create	作る	创建	建立
+HistoryModKit,Add	足す	添加	新增
+HistoryModKit,Cancel	キャンセル	取消	取消
+HistoryModKit,TwoWayTransaction	拠点のつながりを双方向にする	使据点连接变为双向	使據點連接變為雙向
+HistoryModKit,CheckAssetsTitle	MOD のアセットを検査	检查 MOD 资产	檢查 MOD 資產
+HistoryModKit,CheckAssetsHelp	アセットと JSON ファイルを検査する MOD を選んでください。	请选择要检查资产和 JSON 文件的 MOD。	請選擇要檢查資產和 JSON 檔案的 MOD。
+HistoryModKit,CheckGo	検査	检查	檢查
+HistoryModKit,PackageTitle	MOD をパッケージ	打包 MOD	封裝 MOD
+HistoryModKit,PackageGo	保存してエディタを閉じ、パッケージする	保存、关闭编辑器并打包	儲存、關閉編輯器並封裝
+HistoryModKit,Menu	History MOD Kit	History MOD Kit	History MOD Kit
+HistoryModKit,MenuTip	歴史の終わり 3D MOD キット	历史的终结 3D MOD 套件	歷史的終結 3D MOD 套件
+HistoryModKit,SecMod	MOD	MOD	MOD
+HistoryModKit,NewMod	新しい MOD...	新建 MOD...	新增 MOD...
+HistoryModKit,NewModTip	新しい MOD を始めます。名前を付けて、作るもの（大陸・戦場・見た目）を選びます。キットが MOD のフォルダを作り、選んだひな形を写します	开始一个新的 MOD：命名并选择要制作的内容（大陆、战场、外观）。套件会创建 MOD 文件夹并复制所选模板	開始一個新的 MOD：命名並選擇要製作的內容（大陸、戰場、外觀）。套件會建立 MOD 資料夾並複製所選範本
+HistoryModKit,AddToMod	この MOD に足す...	添加到此 MOD...	新增到此 MOD...
+HistoryModKit,AddToModTip	開いているレベルの MOD に足します: 別の戦場、大陸、または部品を取り込むための見た目用の骨格（人物・兵士の見た目）	向当前关卡所属的 MOD 添加内容：另一个战场、大陆，或用于导入身体部件的外观骨架（人物 / 士兵外观）	向目前關卡所屬的 MOD 新增內容：另一個戰場、大陸，或用於匯入身體部件的外觀骨架（人物 / 士兵外觀）
+HistoryModKit,CheckAssets	MOD のアセットを検査	检查 MOD 资产	檢查 MOD 資產
+HistoryModKit,CheckAssetsTip	開いているレベルの MOD（MOD のレベルを開いていなければ選んだ MOD）のアセットと JSON ファイルを全部検査します（パッケージのときも最初に同じ検査をします）。結果: Message Log > History MOD Kit。名前をクリックすると選べます	检查当前关卡所属 MOD（未打开 MOD 关卡时为所选 MOD）的全部资产和 JSON 文件（打包时也会先进行同样的检查）。结果：Message Log > History MOD Kit；点击名称即可选中	檢查目前關卡所屬 MOD（未開啟 MOD 關卡時為所選 MOD）的全部資產和 JSON 檔案（封裝時也會先進行同樣的檢查）。結果：Message Log > History MOD Kit；點擊名稱即可選取
+HistoryModKit,LookEditor	見た目テンプレートエディタ...	外观模板编辑器...	外觀範本編輯器...
+HistoryModKit,LookEditorTip	人形にメッシュやマテリアルを落として、SoldierLookTemplate.json / UnitLookTemplate.json を作ります	将网格体和材质拖放到人偶上，制作 SoldierLookTemplate.json / UnitLookTemplate.json	將網格和材質拖放到人偶上，製作 SoldierLookTemplate.json / UnitLookTemplate.json
+HistoryModKit,Package	MOD をパッケージ...	打包 MOD...	封裝 MOD...
+HistoryModKit,PackageTip	ゲーム用の完成した MOD（ModOutput/<MOD>）を作ります。開いた窓で MOD を選びます。保存してエディタを閉じ、別の窓でパッケージします（6段階）	制作供游戏使用的完成版 MOD（ModOutput/<MOD>）。在打开的窗口中选择 MOD。保存后关闭编辑器，并在单独的窗口中打包（6 个步骤）	製作供遊戲使用的完成版 MOD（ModOutput/<MOD>）。在開啟的視窗中選擇 MOD。儲存後關閉編輯器，並在單獨的視窗中封裝（6 個步驟）
+HistoryModKit,SecLevel	このレベル（Window > Levels の現在のレベル）	此关卡（Window > Levels 中的当前关卡）	此關卡（Window > Levels 中的目前關卡）
+HistoryModKit,Bake	Navmesh を焼く	烘焙导航网格	烘焙導航網格
+HistoryModKit,BakeTip	Navmesh（兵士が歩ける所）を作り、レベルに保存します。地面・壁・道を変えたらやり直してください	构建导航网格（士兵可行走的区域）并保存到关卡中。修改地面、城墙或道路后请重新执行	建置導航網格（士兵可行走的區域）並儲存到關卡中。修改地面、城牆或道路後請重新執行
+HistoryModKit,Check	このレベルを検査	检查此关卡	檢查此關卡
+HistoryModKit,CheckTip	開いているレベルを検査します: 目印、地面、Navmesh、ゲームで使えないアクタ。結果: Message Log > History MOD Kit。名前をクリックするとアクタを選べます	检查当前关卡：标记、地面、导航网格以及游戏无法使用的 Actor。结果：Message Log > History MOD Kit；点击名称即可选中该 Actor	檢查目前關卡：標記、地面、導航網格以及遊戲無法使用的 Actor。結果：Message Log > History MOD Kit；點擊名稱即可選取該 Actor
+HistoryModKit,Export	目印をJSONに書き出す（DT_SpotList など）	将标记导出为 JSON（DT_SpotList 等）	將標記匯出為 JSON（DT_SpotList 等）
+HistoryModKit,ExportTip	目印の情報を MOD の JSON ファイルに書きます（戦場: Battlefield.json／大陸: DT_SpotList.json・World.json・SpotLooks.json）。地形と Navmesh はここでは書き出しません。Package MOD のときに MOD に入ります	将标记信息写入 MOD 的 JSON 文件（战场：Battlefield.json / 大陆：DT_SpotList.json、World.json、SpotLooks.json）。地形和 Navmesh 不在此导出，会在 Package MOD 时放入 MOD	將標記資訊寫入 MOD 的 JSON 檔案（戰場：Battlefield.json / 大陸：DT_SpotList.json、World.json、SpotLooks.json）。地形和 Navmesh 不在此匯出，會在 Package MOD 時放入 MOD
+HistoryModKit,ExportDone	目印の情報を ModFiles の次のファイルに書きました:{0}\n地形と Navmesh はここでは書き出しません。Package MOD のときに MOD に入ります。	已将标记信息写入 ModFiles 中的以下文件：{0}\n地形和 Navmesh 不在此导出，会在 Package MOD 时放入 MOD。	已將標記資訊寫入 ModFiles 中的以下檔案：{0}\n地形和 Navmesh 不在此匯出，會在 Package MOD 時放入 MOD。
+HistoryModKit,ExportNothing	JSON ファイルは書かれませんでした（エラー {0} 件）。メッセージログの History MOD Kit を見てください。	未写入任何 JSON 文件（{0} 个错误）。请查看消息日志 > History MOD Kit。	未寫入任何 JSON 檔案（{0} 個錯誤）。請查看訊息記錄 > History MOD Kit。
+HistoryModKit,TwoWay	拠点のつながりを双方向にする	使据点连接变为双向	使據點連接變為雙向
+HistoryModKit,TwoWayTip	大陸: 拠点 A が B につながっていて B が A につながっていないとき、B から A へのつながりも足します（つながりは双方向が必要です）	大陆：当据点 A 连接到 B 而 B 未连接到 A 时，也为 B 添加到 A 的连接（连接必须是双向的）	大陸：當據點 A 連接到 B 而 B 未連接到 A 時，也為 B 新增到 A 的連接（連接必須是雙向的）
+HistoryModKit,Battlement	選んだメッシュを胸壁にする	将所选网格体设为城垛	將所選網格設為城垛
+HistoryModKit,BattlementTip	選んだ胸壁のメッシュの当たりを切り、凸部に History Battlement Collision の箱を置きます（矢は通り、兵士と砲弾は止まります）	关闭所选城垛网格体的碰撞，并在垛口上放置 History Battlement Collision 盒（箭可穿过，士兵和炮弹会被阻挡）	關閉所選城垛網格的碰撞，並在垛口上放置 History Battlement Collision 方塊（箭可穿過，士兵和砲彈會被阻擋）
+HistoryModKit,NoSpotId	（SpotID なし）	（无 SpotID）	（無 SpotID）
+HistoryModKit,KitMenuShot	History MOD Kit	History MOD Kit	History MOD Kit
+HistoryModKit,LogLabel	History MOD Kit	History MOD Kit	History MOD Kit
+HistoryModKit,NoModYet	このキットにはまだ MOD がありません。先に「New MOD...」で作ってください。	此套件中还没有 MOD。请先用“New MOD...”创建一个。	此套件中還沒有 MOD。請先用「New MOD...」建立一個。
+HistoryModKit,CreatedMod	MOD「{0}」を作りました。\nアセットはコンテンツブラウザの /{0}/ の下に、JSON ファイルは ModFiles フォルダ（{1}）に置きます。	已创建 MOD“{0}”。\n资产放在内容浏览器的 /{0}/ 下；JSON 文件放在其 ModFiles 文件夹（{1}）中。	已建立 MOD「{0}」。\n資產放在內容瀏覽器的 /{0}/ 下；JSON 檔案放在其 ModFiles 資料夾（{1}）中。
+HistoryModKit,AddedToMod	MOD「{0}」に足しました。	已添加到 MOD“{0}”。	已新增到 MOD「{0}」。
+HistoryModKit,CreatedList	{0}\n\n足したもの:\n  {1}	{0}\n\n已添加：\n  {1}	{0}\n\n已新增：\n  {1}
+HistoryModKit,CreatedLevelHint	{0}\n\n作業するには /{1}/Maps/ のレベルをダブルクリックします。作業中はキットが空・太陽・Navmesh を足しますが、レベルには保存されません。	{0}\n\n双击 /{1}/Maps/ 中的关卡即可开始编辑。编辑期间套件会添加天空、太阳和导航网格，它们不会保存到你的关卡中。	{0}\n\n雙擊 /{1}/Maps/ 中的關卡即可開始編輯。編輯期間套件會新增天空、太陽和導航網格，它們不會儲存到你的關卡中。
+HistoryModKit,OpenLevelFirstAdd	先に MOD のレベルを開いてください（どの MOD に足すのか、キットには分かりません）。	请先打开你的 MOD 的关卡（套件无法判断要添加到哪个 MOD）。	請先開啟你的 MOD 的關卡（套件無法判斷要新增到哪個 MOD）。
+HistoryModKit,OpenLevelFirst	先に MOD のレベルを開いてください。	请先打开你的 MOD 的关卡。	請先開啟你的 MOD 的關卡。
+HistoryModKit,BakeSavesFirst	焼く前にレベルを保存します（Navmesh は保存したレベルに書き込まれます）。続けますか？	烘焙前会先保存关卡（导航网格会写入保存后的关卡）。是否继续？	烘焙前會先儲存關卡（導航網格會寫入儲存後的關卡）。是否繼續？
+HistoryModKit,BakeDoneNext	{0}\n次に「Check This Level」を実行してください。	{0}\n接下来请运行“Check This Level”。	{0}\n接下來請執行「Check This Level」。
+HistoryModKit,BakeStarted	Navmesh を焼き始めました。右下の進み具合が消えたら、レベルを保存（Ctrl+S）して「Check This Level」を実行してください。	已开始烘焙导航网格。右下角的进度消失后，请保存关卡（Ctrl+S）并运行“Check This Level”。	已開始烘焙導航網格。右下角的進度消失後，請儲存關卡（Ctrl+S）並執行「Check This Level」。
+HistoryModKit,TwoWayDone	つながりを {0} 本足しました。拠点のつながりはすべて双方向になりました。	已添加 {0} 条连接；所有据点连接现在都是双向的。	已新增 {0} 條連接；所有據點連接現在都是雙向的。
+HistoryModKit,PackageText	ゲーム用の完成した MOD「{0}」を作ります。\n\nボタンを押すと、キットは:\n  1. MOD を検査します（エラーがあれば一覧を出してここで止まり、エディタは閉じません。警告だけなら続けるか聞きます）、\n  2. 変更を保存します（保存していないものがあれば先に聞きます）、\n  3. このエディタを閉じます（パッケージ中はレベルをしばらく移すので、開いたままにできません）、\n  4. MOD を6段階でパッケージする黒い窓を開きます。数分〜数十分かかります。\n\n終わったとき: 窓に緑で6段階すべて済んだと出て、MOD は次の場所にあります\n      {1}\n止まったとき: 窓に段階・理由・次にすることが出ます。レベルは元どおりに戻されます。\n\n続けて作業するには、キット（History_Game.uproject）をもう一度開いてください。	为游戏制作完成版 MOD“{0}”。\n\n按下按钮后，套件将：\n  1. 检查 MOD（如有错误会列出并在此停止，编辑器不会关闭；只有警告时会询问是否继续），\n  2. 保存你的更改（如有未保存的内容会先询问），\n  3. 关闭此编辑器（打包期间会暂时移动你的关卡，因此不能保持打开），\n  4. 打开一个黑色窗口，分 6 个步骤打包 MOD。需要几分钟到几十分钟。\n\n完成：窗口以绿色显示 6 个步骤全部完成，MOD 位于\n      {1}\n中止：窗口会显示步骤、原因和下一步操作。你的关卡会恢复原样。\n\n之后要继续编辑，请再次打开套件（History_Game.uproject）。	為遊戲製作完成版 MOD「{0}」。\n\n按下按鈕後，套件將：\n  1. 檢查 MOD（如有錯誤會列出並在此停止，編輯器不會關閉；只有警告時會詢問是否繼續），\n  2. 儲存你的變更（如有未儲存的內容會先詢問），\n  3. 關閉此編輯器（封裝期間會暫時移動你的關卡，因此不能保持開啟），\n  4. 開啟一個黑色視窗，分 6 個步驟封裝 MOD。需要幾分鐘到幾十分鐘。\n\n完成：視窗以綠色顯示 6 個步驟全部完成，MOD 位於\n      {1}\n中止：視窗會顯示步驟、原因和下一步操作。你的關卡會恢復原樣。\n\n之後要繼續編輯，請再次開啟套件（History_Game.uproject）。
+HistoryModKit,ModGone	MOD「{0}」はもうキットにありません（ModFiles フォルダがありません）。何もパッケージしていません。	MOD“{0}”已不在套件中（缺少其 ModFiles 文件夹）。未打包任何内容。	MOD「{0}」已不在套件中（缺少其 ModFiles 資料夾）。未封裝任何內容。
+HistoryModKit,PackageBatFail	パッケージの窓を開けませんでした（{0}）。エディタを閉じて、キットのフォルダの Tools/PackageMod.bat をダブルクリックしてください。	无法打开打包窗口（{0}）。请关闭编辑器，改为双击套件文件夹中的 Tools/PackageMod.bat。	無法開啟封裝視窗（{0}）。請關閉編輯器，改為雙擊套件資料夾中的 Tools/PackageMod.bat。
+HistoryModKit,ReportSummary	{0}: エラー {1} 件、警告 {2} 件	{0}：{1} 个错误，{2} 个警告	{0}：{1} 個錯誤，{2} 個警告
+HistoryModKit,WorkActorsAdded	{0}: 作業用にキットが空・太陽・Navmesh を足しました。レベルには保存されません。	{0}：套件已添加用于编辑的天空、太阳和导航网格。它们不会保存到你的关卡中。	{0}：套件已新增用於編輯的天空、太陽和導航網格。它們不會儲存到你的關卡中。
+HistoryModKit,PackageCancelled	Package MOD: 取りやめました（保存していないものがあります）。	Package MOD：已取消（并非所有内容都已保存）。	Package MOD：已取消（並非所有內容都已儲存）。
+HistoryModKit,BakingOf	{0} の Navmesh を焼いています	正在烘焙 {0} 的导航网格	正在烘焙 {0} 的導航網格
+HistoryModKit,BakeStep1	レベルをサブレベルとして読み込んでいます	正在将关卡作为子关卡加载	正在將關卡作為子關卡載入
+HistoryModKit,BakeStep2	Navmesh を作っています	正在构建导航网格	正在建置導航網格
+HistoryModKit,BakeStep3	レベルを保存しています	正在保存关卡	正在儲存關卡
+HistoryModKit,BakeStep4	レベルを開き直しています	正在重新打开关卡	正在重新開啟關卡
+HistoryModKit,MakeBattlementsTx	胸壁にする	设为城垛	設為城垛
+HistoryModKit,RoadFromLandscape	ランドスケープスプラインから道Navmeshスプラインを作る	从地形样条生成道路 Navmesh 样条	從地形樣條產生道路 Navmesh 樣條
+HistoryModKit,RoadFromLandscapeTip	大陸: つながったランドスケープスプラインのセグメント1続きごとに、History Road Nav Spline を1本作ります（ランドスケープモード > スプライン。分かれ道で分けます）。幅はスプラインの Half-Width。ランドスケープスプラインを変えたらもう一度押してください: 変わった所の道だけ作り直し、二重にはならず、自分で置いた道は触りません	大陆：为每段相连的地形样条线段生成一条 History Road Nav Spline（地形模式 > 样条；在岔路处分开），宽度为样条的 Half-Width。修改地形样条后再按一次：只重新生成改动处的道路，不会重复，也不会动你自己放置的道路	大陸：為每段相連的地形樣條線段產生一條 History Road Nav Spline（地形模式 > 樣條；在岔路處分開），寬度為樣條的 Half-Width。修改地形樣條後再按一次：只重新產生改動處的道路，不會重複，也不會動你自己放置的道路
+HistoryModKit,RoadFromLandscapeTransaction	ランドスケープスプラインから道Navmeshスプラインを作る	从地形样条生成道路 Navmesh 样条	從地形樣條產生道路 Navmesh 樣條
+HistoryModKit,RoadFromLandscapeOverwrite	次の道Navmeshスプラインは手で直されていて、そのあと元のランドスケープスプラインが変わりました:\n\n{0}\n\nランドスケープスプラインから作り直しますか（手で直した所は消えます）。「いいえ」ならそのまま残します。	以下道路 Navmesh 样条已被手动修改，之后其地形样条又发生了变化：\n\n{0}\n\n要从地形样条重新生成吗（手动修改会丢失）？选“否”则保持原样。	以下道路 Navmesh 樣條已被手動修改，之後其地形樣條又發生了變化：\n\n{0}\n\n要從地形樣條重新產生嗎（手動修改會遺失）？選「否」則保持原樣。
+HistoryModKit,RoadFromLandscapeDelete	次の道Navmeshスプラインの元のランドスケープスプラインは消されています:\n\n{0}\n\nこの道Navmeshスプラインも消しますか？	以下道路 Navmesh 样条对应的地形样条已被删除：\n\n{0}\n\n也删除这些道路 Navmesh 样条吗？	以下道路 Navmesh 樣條對應的地形樣條已被刪除：\n\n{0}\n\n也刪除這些道路 Navmesh 樣條嗎？
+HistoryModKit,RoadFromLandscapeNone	このレベルにランドスケープスプラインがありません。先にランドスケープモード > スプラインで道を描いてください。	此关卡中没有地形样条。请先在地形模式 > 样条中绘制道路。	此關卡中沒有地形樣條。請先在地形模式 > 樣條中繪製道路。
+HistoryModKit,RoadFromLandscapeNext	次に Navmesh を焼いてください（History MOD Kit > Bake Navmesh）。道が NavArea_Default になります（P で緑）。	接下来请烘焙 Navmesh（History MOD Kit > Bake Navmesh），道路会成为 NavArea_Default（按 P 显示为绿色）。	接下來請烘焙 Navmesh（History MOD Kit > Bake Navmesh），道路會成為 NavArea_Default（按 P 顯示為綠色）。
+HistoryModKit,RoadFromLandscapeDone	{0}\n\n{1}	{0}\n\n{1}	{0}\n\n{1}
+HistoryModKit,SpotLooksOverwrite	SpotLooks.json には、次の拠点についてあなたが書いた行がすでにあり、その目印にも Look（.glb）があります:\n\n{0}\n\nあなたの行を目印の Look で置き換えますか？「いいえ」ならあなたの行を残します（その拠点は書きません）。	SpotLooks.json 中已有你为以下据点编写的行，而这些据点的标记也有 Look（.glb）：\n\n{0}\n\n要用标记的 Look 替换你的行吗？选“否”则保留你的行（这些据点不写入）。	SpotLooks.json 中已有你為以下據點撰寫的行，而這些據點的標記也有 Look（.glb）：\n\n{0}\n\n要用標記的 Look 取代你的行嗎？選「否」則保留你的行（這些據點不寫入）。
+HistoryModKit,PrecheckErrTitle	Package MOD: パッケージできません	Package MOD：无法打包	Package MOD：無法封裝
+HistoryModKit,PrecheckWarnTitle	Package MOD: 警告	Package MOD：警告	Package MOD：警告
+HistoryModKit,PrecheckErrText	次のエラーがあるため、MOD「{0}」はパッケージできません（{1} 件）。直してから、もう一度 Package MOD... を選んでください。エディタは閉じません。	由于存在以下错误（{1} 个），无法打包 MOD“{0}”。请修正后再次选择 Package MOD...。编辑器不会关闭。	由於存在以下錯誤（{1} 個），無法封裝 MOD「{0}」。請修正後再次選擇 Package MOD...。編輯器不會關閉。
+HistoryModKit,PrecheckWarnText	MOD「{0}」に次の警告があります（{1} 件）。無視してパッケージを続けますか？	MOD“{0}”有以下警告（{1} 个）。要忽略它们并继续打包吗？	MOD「{0}」有以下警告（{1} 個）。要忽略它們並繼續封裝嗎？
+HistoryModKit,PrecheckLevelDone	検査したもの: MOD のアセットと、開いているレベル。この一覧はメッセージログの History MOD Kit にも残ります。	已检查：MOD 的资源和当前打开的关卡。此列表也保存在消息日志 > History MOD Kit 中。	已檢查：MOD 的資源和目前開啟的關卡。此列表也保存在訊息記錄 > History MOD Kit 中。
+HistoryModKit,PrecheckLevelNot	検査したもの: MOD のアセット（この MOD のレベルを開いていないので、ここではレベルを検査していません。レベルはパッケージの2段階目で検査されます）。この一覧はメッセージログの History MOD Kit にも残ります。	已检查：MOD 的资源（未打开此 MOD 的关卡，因此这里没有检查关卡；关卡会在打包的第 2 步检查）。此列表也保存在消息日志 > History MOD Kit 中。	已檢查：MOD 的資源（未開啟此 MOD 的關卡，因此這裡沒有檢查關卡；關卡會在封裝的第 2 步檢查）。此列表也保存在訊息記錄 > History MOD Kit 中。
+HistoryModKit,PrecheckClose	閉じる	关闭	關閉
+HistoryModKit,PrecheckContinue	続ける	继续	繼續
+HistoryModKit,PrecheckCancel	やめる	取消	取消
+HistoryModKit,PackageInstall	ゲームの MOD フォルダに入れる\n（6段階すべて終わったら、MOD を {0} にもコピーします。キットが入れたファイルだけを置き換えます。ゲームの起動中はコピーしません）	安装到游戏的 MOD 文件夹\n（全部 6 个步骤完成后，也会把 MOD 复制到 {0}。只替换工具包放入的文件；游戏运行时不复制）	安裝到遊戲的 MOD 資料夾\n（全部 6 個步驟完成後，也會把 MOD 複製到 {0}。只替換工具包放入的檔案；遊戲執行時不複製）
+HistoryModKit,ExistTitle	同じ名前のレベルがあります	已有同名关卡	已有同名關卡
+HistoryModKit,ExistText	{0} はすでにあります。どうしますか？	{0} 已存在。要怎么做？	{0} 已存在。要怎麼做？
+HistoryModKit,ExistNote	別の名前で作る: テンプレートを {0} として写します。{1} はそのまま残ります（同じ種類の戦場を複数作るとき）。\n上書きする: {1} を Saved/ReplacedLevels/{2}/ に移し（消しません）、同じ名前でテンプレートを写します。そのレベルで作ったものは MOD から外れます。	用其他名称创建：把模板复制为 {0}，{1} 保持不变（用于制作多个同类战场）。\n覆盖：把 {1} 移到 Saved/ReplacedLevels/{2}/（不会删除），再用相同名称复制模板。在该关卡中制作的内容将不再属于 MOD。	用其他名稱建立：把範本複製為 {0}，{1} 保持不變（用於製作多個同類戰場）。\n覆蓋：把 {1} 移到 Saved/ReplacedLevels/{2}/（不會刪除），再用相同名稱複製範本。在該關卡中製作的內容將不再屬於 MOD。
+HistoryModKit,ExistNumbered	別の名前で作る（{0}）	用其他名称创建（{0}）	用其他名稱建立（{0}）
+HistoryModKit,ExistOverwrite	上書きする	覆盖	覆蓋
+HistoryModKit,ExistCancel	やめる	取消	取消
+HistoryModKit,ExistDirty	{0} に保存していない変更があります。Saved/ReplacedLevels/ に移す前に保存しますか？	{0} 有未保存的更改。移到 Saved/ReplacedLevels/ 之前要保存吗？	{0} 有未儲存的變更。移到 Saved/ReplacedLevels/ 之前要儲存嗎？

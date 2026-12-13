@@ -1,0 +1,118 @@
+key	ja	zh-Hans	zh-Hant
+HistoryModLookEditor,NotInMod	この MOD のアセット（/{0}/...）だけが使えます。本体の見た目は From で借ります。	只能使用此 MOD 的资产（/{0}/...）。借用本体游戏的外观请使用 From。	只能使用此 MOD 的資產（/{0}/...）。借用本體遊戲的外觀請使用 From。
+HistoryModLookEditor,WrongClass	この枠には {0} を入れます。	此栏位使用 {0}。	此欄位使用 {0}。
+HistoryModLookEditor,Add	足す	添加	新增
+HistoryModLookEditor,Duplicate	複製	复制	複製
+HistoryModLookEditor,Delete	消す	删除	刪除
+HistoryModLookEditor,Issues	検査の結果（Save か Check のあとに出ます）	检查结果（在 Save 或 Check 后显示）	檢查結果（在 Save 或 Check 後顯示）
+HistoryModLookEditor,Mod	MOD	MOD	MOD
+HistoryModLookEditor,NoMod	（MOD がありません: New MOD... で作ってください）	（没有 MOD：请用 New MOD... 创建）	（沒有 MOD：請用 New MOD... 建立）
+HistoryModLookEditor,TabSoldier	兵士のテンプレート（SoldierLookTemplate.json）	士兵模板（SoldierLookTemplate.json）	士兵範本（SoldierLookTemplate.json）
+HistoryModLookEditor,TabUnit	名前のある人物（UnitLookTemplate.json）	有名字的人物（UnitLookTemplate.json）	有名字的人物（UnitLookTemplate.json）
+HistoryModLookEditor,SaveDirty	保存 *	保存 *	儲存 *
+HistoryModLookEditor,Save	保存	保存	儲存
+HistoryModLookEditor,SaveTip	JSON ファイルを MOD のフォルダ（ModFiles）に書き込み、検査します	将 JSON 文件写入 MOD 文件夹（ModFiles），然后进行检查	將 JSON 檔案寫入 MOD 資料夾（ModFiles），然後進行檢查
+HistoryModLookEditor,Check	検査	检查	檢查
+HistoryModLookEditor,CheckTip	保存したファイルにキットの検査をかけます（Check MOD Assets の見た目の項目だけと同じ）	对已保存的文件运行套件检查（与 Check MOD Assets 相同，仅外观项目）	對已儲存的檔案執行套件檢查（與 Check MOD Assets 相同，僅外觀項目）
+HistoryModLookEditor,Revert	読み直す	重新加载	重新載入
+HistoryModLookEditor,RevertTip	ファイルを読み直します（保存していない変更は失われます）	重新读取文件（未保存的更改将丢失）	重新讀取檔案（未儲存的變更將遺失）
+HistoryModLookEditor,OpenFolder	MOD のフォルダを開く	打开 MOD 文件夹	開啟 MOD 資料夾
+HistoryModLookEditor,Unsaved	保存していない変更があります。保存しますか？	有未保存的更改。是否保存？	有未儲存的變更。是否儲存？
+HistoryModLookEditor,ListUnits	人物（顔ごと）	人物（按面孔）	人物（依臉孔）
+HistoryModLookEditor,ListSoldiers	テンプレート	模板	範本
+HistoryModLookEditor,DeleteQ	「{0}」を消しますか？（ファイルは保存したときに変わります。）	删除“{0}”？（保存时文件才会更改。）	刪除「{0}」？（儲存時檔案才會變更。）
+HistoryModLookEditor,NoModBody	まだ MOD がありません。History MOD Kit > New MOD... で作ってください（「Character / soldier looks」を選びます）。	还没有 MOD。请用 History MOD Kit > New MOD... 创建（选择“Character / soldier looks”）。	還沒有 MOD。請用 History MOD Kit > New MOD... 建立（選擇「Character / soldier looks」）。
+HistoryModLookEditor,PickUnit	左で人物を選ぶか、「足す」を押して顔を選んでください。1行＝1つの顔。見た目はフィールドでも戦場でも使われます。	在左侧选择一个人物，或按“添加”并选择面孔。一行 = 一张面孔；外观在野外和战场上都会使用。	在左側選擇一個人物，或按「新增」並選擇臉孔。一行 = 一張臉孔；外觀在野外和戰場上都會使用。
+HistoryModLookEditor,PickSoldier	左でテンプレートを選ぶか、「足す」を押してください。テンプレートは部品の組です。そのあと、それを使う兵種にチェックを入れます。	在左侧选择一个模板，或按“添加”。模板是一组部件；然后勾选使用它的兵种。	在左側選擇一個範本，或按「新增」。範本是一組部件；然後勾選使用它的兵種。
+HistoryModLookEditor,Gone	この行はもうありません。	此行已不存在。	此行已不存在。
+HistoryModLookEditor,TName	テンプレート名	模板名称	範本名稱
+HistoryModLookEditor,TNameTip	すべての MOD で共通なので、MOD 名で始めてください	所有 MOD 共用，因此请以你的 MOD 名称开头	所有 MOD 共用，因此請以你的 MOD 名稱開頭
+HistoryModLookEditor,RenameFail	その名前は空か、もう使われています。	该名称为空或已被使用。	該名稱為空或已被使用。
+HistoryModLookEditor,From	見た目を借りる元（From）	借用外观的来源（From）	借用外觀的來源（From）
+HistoryModLookEditor,FromHint	From: 兵士はその本体の兵士の部品を保ち、下で埋めた枠だけが差し替わります（武器は借りません）。空の枠＝その兵種のもとの見た目。	From：士兵保留该本体士兵的部件，只替换你在下面填写的栏位（不借用武器）。空栏位 = 该兵种的原始外观。	From：士兵保留該本體士兵的部件，只替換你在下面填寫的欄位（不借用武器）。空欄位 = 該兵種的原始外觀。
+HistoryModLookEditor,CreatureOn	このテンプレートには Creature があるので、下の部品はゲームでは使われません（クリーチャーが兵士全体を置き換えます）。	此模板设有 Creature，因此下面的部件不会在游戏中使用（生物会替换整个士兵）。	此範本設有 Creature，因此下面的部件不會在遊戲中使用（生物會替換整個士兵）。
+HistoryModLookEditor,PartsFor	部品の対象	部件适用于	部件適用於
+HistoryModLookEditor,GAll	全員	所有人	所有人
+HistoryModLookEditor,GMale	男性だけ	仅男性	僅男性
+HistoryModLookEditor,GFemale	女性だけ	仅女性	僅女性
+HistoryModLookEditor,GenderHint	「男性だけ」「女性だけ」の部品は、その性別では「全員」より優先されます。	“仅男性”/“仅女性”的部件对相应性别优先于“所有人”。	「僅男性」/「僅女性」的部件對相應性別優先於「所有人」。
+HistoryModLookEditor,FromNone	（なし）	（无）	（無）
+HistoryModLookEditor,PickType	選ぶ...	选择...	選擇...
+HistoryModLookEditor,PartsGuide	枠を埋めるには: History 本体の骨（HistoryBody_Reference.glb と同じ骨）を持つ Skeletal Mesh を体の部品に落とすか、「.glb...」で MOD のフォルダの .glb ファイルを選びます。武器と盾は Static Mesh か骨の無い .glb です。マテリアル（任意）: メッシュ自身のマテリアルを替えたい枠にだけマテリアルを落とします。（original）はメッシュ自身のマテリアルのまま、Clear で元に戻ります。	填充栏位：将带有 History 本体骨骼（与 HistoryBody_Reference.glb 相同的骨骼）的 Skeletal Mesh 拖放到身体部件上，或用“.glb...”选择 MOD 文件夹中的 .glb 文件。武器和盾牌使用 Static Mesh 或无骨骼的 .glb。材质（可选）：只在想替换网格体自身材质的栏位上拖放材质；（original）保留网格体自身的材质，Clear 恢复原样。	填入欄位：將帶有 History 本體骨骼（與 HistoryBody_Reference.glb 相同的骨骼）的 Skeletal Mesh 拖放到身體部件上，或用「.glb...」選擇 MOD 資料夾中的 .glb 檔案。武器和盾牌使用 Static Mesh 或無骨骼的 .glb。材質（選用）：只在想替換網格自身材質的欄位上拖放材質；（original）保留網格自身的材質，Clear 恢復原樣。
+HistoryModLookEditor,PHead	頭（頭と首。肌＝そのマテリアル）	头部（头部和颈部；皮肤 = 其材质）	頭部（頭部和頸部；皮膚 = 其材質）
+HistoryModLookEditor,PHelmet	兜	头盔	頭盔
+HistoryModLookEditor,PChest	胴	胸甲	胸甲
+HistoryModLookEditor,PPants	ズボン	裤子	褲子
+HistoryModLookEditor,PBoots	靴	靴子	靴子
+HistoryModLookEditor,PHands	手	手部	手部
+HistoryModLookEditor,PArms	腕	手臂	手臂
+HistoryModLookEditor,PCape	マント	披风	披風
+HistoryModLookEditor,PWeapon	武器（骨なし。弓兵では弓。Muzzle ソケット＝弾が出る所）	武器（无骨骼；弓兵为弓；Muzzle 插槽 = 射击起点）	武器（無骨骼；弓兵為弓；Muzzle 插槽 = 射擊起點）
+HistoryModLookEditor,PShield	盾	盾牌	盾牌
+HistoryModLookEditor,Glb	.glb...	.glb...	.glb...
+HistoryModLookEditor,GlbTip	アセットの代わりに MOD のフォルダ（ModFiles）の .glb ファイルを使います	使用 MOD 文件夹（ModFiles）中的 .glb 文件代替资产	使用 MOD 資料夾（ModFiles）中的 .glb 檔案代替資產
+HistoryModLookEditor,Clear	消す	清除	清除
+HistoryModLookEditor,GlbFile	.glb: {0}	.glb：{0}	.glb：{0}
+HistoryModLookEditor,MatHint	マテリアル（任意）:	材质（可选）：	材質（選用）：
+HistoryModLookEditor,MatTip	スロット {0} {1}\n{2}	插槽 {0} {1}\n{2}	插槽 {0} {1}\n{2}
+HistoryModLookEditor,MatOwn	（メッシュ自身のマテリアル）	（网格体自身的材质）	（網格自身的材質）
+HistoryModLookEditor,MatSlotN	スロット {0}	插槽 {0}	插槽 {0}
+HistoryModLookEditor,MatOwnShort	（元のまま）	（原始）	（原始）
+HistoryModLookEditor,MatX	消す	清除	清除
+HistoryModLookEditor,MatXTip	メッシュ自身のマテリアルに戻します	恢复为网格体自身的材质	恢復為網格自身的材質
+HistoryModLookEditor,DHuman	メッシュを落とすか .glb を選ぶ	拖放网格体或选择 .glb	拖放網格或選擇 .glb
+HistoryModLookEditor,DWeapon	メッシュを落とすか .glb を選ぶ	拖放网格体或选择 .glb	拖放網格或選擇 .glb
+HistoryModLookEditor,DShield	メッシュを落とすか .glb を選ぶ	拖放网格体或选择 .glb	拖放網格或選擇 .glb
+HistoryModLookEditor,DHair	Skeletal Mesh を落とすか .glb を選ぶ（History の体の骨）か、下に本体の髪の名前を書く	拖放 Skeletal Mesh 或选择 .glb（History 身体骨骼），或在下方输入本体发型名称	拖放 Skeletal Mesh 或選擇 .glb（History 身體骨骼），或在下方輸入本體髮型名稱
+HistoryModLookEditor,DVehicle	Static Mesh を落とすか、骨の無い .glb を選ぶ（前＝+Y）	拖放 Static Mesh 或选择无骨骼的 .glb（前方 = +Y）	拖放 Static Mesh 或選擇無骨骼的 .glb（前方 = +Y）
+HistoryModLookEditor,DOwn	Skeletal Mesh を落とす（独自の骨格）	拖放 Skeletal Mesh（自有骨架）	拖放 Skeletal Mesh（自有骨架）
+HistoryModLookEditor,DAnim	Animation Sequence を落とす	拖放 Animation Sequence	拖放 Animation Sequence
+HistoryModLookEditor,DData	AI のスキルのデータアセット（DA_AISkills）を落とす	拖放 AI 技能数据资产（DA_AISkills）	拖放 AI 技能資料資產（DA_AISkills）
+HistoryModLookEditor,DDefault	アセットを落とす	拖放资产	拖放資產
+HistoryModLookEditor,Missing	?	?	?
+HistoryModLookEditor,MissingTip	見つかりません: {0}	未找到：{0}	找不到：{0}
+HistoryModLookEditor,GlbOutside	先に .glb を MOD のフォルダの中に置いてください:\n{0}\n（Meshes/ などのサブフォルダでもかまいません）。	请先把 .glb 放到 MOD 文件夹中：\n{0}\n（也可以放在 Meshes/ 等子文件夹中）。	請先把 .glb 放到 MOD 資料夾中：\n{0}\n（也可以放在 Meshes/ 等子資料夾中）。
+HistoryModLookEditor,TypeOther	今は「{0}」を使っています。チェックを入れるとこのテンプレートに移ります。	当前使用“{0}”。勾选后将改用此模板。	目前使用「{0}」。勾選後將改用此範本。
+HistoryModLookEditor,UsedBy	このテンプレートを使う兵種	使用此模板的兵种	使用此範本的兵種
+HistoryModLookEditor,UsedByHint	MOD の DT_SoldierTypeList JSON に SoldierLookOverride として保存されます（その兵種がまだどのファイルにも無ければ Json/DT_SoldierTypeList.json）。1つの兵種が使うテンプレートは1つです。	保存为 MOD 的 DT_SoldierTypeList JSON 中的 SoldierLookOverride（若该兵种尚未出现在任何文件中，则保存到 Json/DT_SoldierTypeList.json）。一个兵种只使用一个模板。	儲存為 MOD 的 DT_SoldierTypeList JSON 中的 SoldierLookOverride（若該兵種尚未出現在任何檔案中，則儲存到 Json/DT_SoldierTypeList.json）。一個兵種只使用一個範本。
+HistoryModLookEditor,HorseHint	騎兵の兵種（騎兵 / 銃騎兵）用。ほかの騎兵の馬を From で借りるか、自分の馬（独自の骨格。そのときは Idle が必須）を落とします。.glb は使えません。	用于骑兵兵种（騎兵 / 銃騎兵）。用 From 借用其他骑兵的马，或拖放你自己的马（自有骨架；此时必须有 Idle）。不能使用 .glb。	用於騎兵兵種（騎兵 / 銃騎兵）。用 From 借用其他騎兵的馬，或拖放你自己的馬（自有骨架；此時必須有 Idle）。不能使用 .glb。
+HistoryModLookEditor,HorseFrom	馬を借りる元（From）	借用马匹的来源（From）	借用馬匹的來源（From）
+HistoryModLookEditor,HorseMesh	自分の馬のメッシュ	自有马匹网格体	自有馬匹網格
+HistoryModLookEditor,Horse	馬	马	馬
+HistoryModLookEditor,CreatureHint	独自の骨格の人間でない兵士（狼、巨人など）。上の部品の代わりになります。強さと動きはその兵種のままです。Idle が必須です。.glb は使えません。	使用自有骨架的非人类士兵（狼、巨人等）。替换上面的部件；强度和移动仍为该兵种的数值。必须有 Idle。不能使用 .glb。	使用自有骨架的非人類士兵（狼、巨人等）。替換上面的部件；強度和移動仍為該兵種的數值。必須有 Idle。不能使用 .glb。
+HistoryModLookEditor,CreatureMesh	クリーチャーのメッシュ	生物网格体	生物網格
+HistoryModLookEditor,Creature	クリーチャー（人間でない兵士）	生物（非人类士兵）	生物（非人類士兵）
+HistoryModLookEditor,Attack	攻撃スキル	攻击技能	攻擊技能
+HistoryModLookEditor,AttackHint	本体の攻撃スキルから1つ選びます（Config/HistoryModKit/AttackSkills.json）。なし＝その兵種自身の攻撃。MOD 独自のスキルのアセットは使えません。	从本体游戏的攻击技能中选择一个（Config/HistoryModKit/AttackSkills.json）。无 = 该兵种自身的攻击。不能使用 MOD 自有的技能资产。	從本體遊戲的攻擊技能中選擇一個（Config/HistoryModKit/AttackSkills.json）。無 = 該兵種自身的攻擊。不能使用 MOD 自有的技能資產。
+HistoryModLookEditor,SkillNone	（なし: その兵種自身のもの）	（无：该兵种自身的）	（無：該兵種自身的）
+HistoryModLookEditor,SkillNone2	（なし: その兵種自身のもの）	（无：该兵种自身的）	（無：該兵種自身的）
+HistoryModLookEditor,VehicleHint	攻城兵器: 大砲・砲戦車・飛行船の本体（大砲のある兵種だけ）。作った大きさで表示され、前＝+Y。本体のモデルの車輪とプロペラは隠れます。	攻城器械：大炮、炮战车或飞艇的车身（仅限有大炮的兵种）。按你制作的尺寸显示，前方 = +Y；本体模型的车轮和螺旋桨会被隐藏。	攻城器械：大砲、砲戰車或飛艇的車身（僅限有大砲的兵種）。按你製作的尺寸顯示，前方 = +Y；本體模型的車輪和螺旋槳會被隱藏。
+HistoryModLookEditor,Vehicle	攻城兵器の本体	攻城器械车身	攻城器械車身
+HistoryModLookEditor,AttackVehicle	攻撃スキル・攻城兵器	攻击技能 / 攻城器械	攻擊技能 / 攻城器械
+HistoryModLookEditor,Rate	速さ	速率	速率
+HistoryModLookEditor,Start	開始	开始	開始
+HistoryModLookEditor,Duration	長さ	时长	時長
+HistoryModLookEditor,ClearA	消す	清除	清除
+HistoryModLookEditor,TimingHint	速さ＝再生速度（1＝作ったまま）。開始・長さ＝再生を始める秒・再生する秒（0＝最初から・最後まで）。	速率 = 速度（1 = 原始速度）。开始 / 时长 = 从第几秒开始播放 / 播放几秒（0 = 从头开始 / 播放到结尾）。	速率 = 速度（1 = 原始速度）。開始 / 時長 = 從第幾秒開始播放 / 播放幾秒（0 = 從頭開始 / 播放到結尾）。
+HistoryModLookEditor,Gone2	この行はもうありません。	此行已不存在。	此行已不存在。
+HistoryModLookEditor,FaceHint	この顔の人物はみな、フィールドでも戦場でもこの見た目になります（プレイヤーも武将も）。行の無い顔は見た目が変わりません。	拥有此面孔的所有人物，在野外和战场上（玩家和武将）都会使用此外观。没有行的面孔保持原有外观。	擁有此臉孔的所有人物，在野外和戰場上（玩家和武將）都會使用此外觀。沒有行的臉孔保持原有外觀。
+HistoryModLookEditor,ChangeFace	顔を変える...	更换面孔...	更換臉孔...
+HistoryModLookEditor,FaceTaken	その顔にはもう行があります。	该面孔已有一行。	該臉孔已有一行。
+HistoryModLookEditor,Hair	髪	头发	頭髮
+HistoryModLookEditor,BaseHair	本体の髪: {0}	本体发型：{0}	本體髮型：{0}
+HistoryModLookEditor,HairMesh	髪のメッシュ	头发网格体	頭髮網格
+HistoryModLookEditor,BaseHairName	または本体の髪の名前	或本体发型名称	或本體髮型名稱
+HistoryModLookEditor,BaseHairHint	例 SM_Hair_F_01	例如 SM_Hair_F_01	例如 SM_Hair_F_01
+HistoryModLookEditor,HairHint	自分のメッシュ: 髪とフードをまとめて、History の体の骨に付けたもの（本体の髪の代わりにかぶせます）。Meshes/Empty.glb = 髪もフードも無し。	自己的网格体：头发和兜帽合在一起，绑定到 History 身体骨骼（替换本体的头发戴上）。Meshes/Empty.glb = 不要头发和兜帽。	自己的網格：頭髮和兜帽合在一起，綁定到 History 身體骨骼（取代本體的頭髮戴上）。Meshes/Empty.glb = 不要頭髮和兜帽。
+HistoryModLookEditor,HairColor	髪の色（本体の髪のときだけ）	头发颜色（仅限本体发型）	頭髮顏色（僅限本體髮型）
+HistoryModLookEditor,ColorHint	#RRGGBB	#RRGGBB	#RRGGBB
+HistoryModLookEditor,BadColor	色は #RRGGBB で書いてください（例 #5A3A22）。	请将颜色写成 #RRGGBB（例如 #5A3A22）。	請將顏色寫成 #RRGGBB（例如 #5A3A22）。
+HistoryModLookEditor,HairColorHint	自分の髪のメッシュでは色は使われません。メッシュ自身のマテリアルで色を付けてください。	使用自有头发网格体时不使用此颜色：请改为给网格体自身的材质上色。	使用自有頭髮網格時不使用此顏色：請改為給網格自身的材質上色。
+HistoryModLookEditor,UnitParts	部品	部件	部件
+HistoryModLookEditor,UnitPartsHint	空の枠はその人物自身の部品のままです。頭は頭と首（顔）を置き換えます。そのマテリアルが肌です。	空栏位保留该人物自身的部件。头部会替换头部和颈部（面部）；其材质即为皮肤。	空欄位保留該人物自身的部件。頭部會替換頭部和頸部（臉部）；其材質即為皮膚。
+HistoryModLookEditor,FaceUsed	もう行があります	已有一行	已有一行
+HistoryModLookEditor,PickFaceTitle	顔を選ぶ	选择面孔	選擇臉孔
+HistoryModLookEditor,FaceFilter	名前で絞り込む（例 Unit_W_C_F）	按名称筛选（例如 Unit_W_C_F）	依名稱篩選（例如 Unit_W_C_F）
+HistoryModLookEditor,EmptyName	名前の無いテンプレートがあります。	有一个模板没有名称。	有一個範本沒有名稱。
+HistoryModLookEditor,TabLabel	見た目テンプレートエディタ	外观模板编辑器	外觀範本編輯器
+HistoryModLookEditor,TabLabel2	見た目テンプレートエディタ	外观模板编辑器	外觀範本編輯器

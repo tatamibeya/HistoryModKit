@@ -1,0 +1,15 @@
+[
+  {
+    "RowName": "Unit_U_C_F_001_M",
+    "Hair": { "Mesh": "Meshes/MyHairAndHood.glb" },
+    "Parts": {
+      "Chest": { "Mesh": "/MyMod/Armor/SK_MyKimono.SK_MyKimono", "Materials": ["/MyMod/Armor/MI_MyKimono_Red.MI_MyKimono_Red"] },
+      "Boots": { "Mesh": "Meshes/Zori.glb" },
+      "Weapon": { "Mesh": "/MyMod/Weapons/SM_MyNaginata.SM_MyNaginata" }
+    }
+  },
+  {
+    "RowName": "Elder",
+    "Hair": { "Color": "#D8D8D8" }
+  }
+]

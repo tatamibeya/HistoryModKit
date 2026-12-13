@@ -1,0 +1,4 @@
+[
+  { "RowName": "ルシュ歩兵", "GeneralStringMap": { "SoldierLookOverride": "MyMod_HeavyInfantry" } },
+  { "RowName": "ルシュ騎兵", "GeneralStringMap": { "SoldierLookOverride": "MyMod_Cavalry" } }
+]
