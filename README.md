@@ -14,9 +14,9 @@ A kit for Unreal Engine 5.7 to make 3D MODs for the PC game *The End of History*
 ## How to use it: the MOD guide
 How to make each MOD, the menus and what the check messages mean are all in the MOD guide.
 - MOD guide (top): https://sites.google.com/view/teoh-mod-guide
-- World (continent, including spot looks): [URL on release]
-- Battlefield: [URL on release]
-- Character and soldier models: [URL on release]
+- World (continent, including spot looks): https://sites.google.com/view/teoh-mod-guide/%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89
+- Battlefield: https://sites.google.com/view/teoh-mod-guide/%E6%88%A6%E5%A0%B4
+- Character and soldier models: https://sites.google.com/view/teoh-mod-guide/%E4%BA%BA%E7%89%A9%E5%85%B5%E5%A3%AB%E3%83%A2%E3%83%87%E3%83%AB
 
 ## License
 - Terms of use of the kit: [LICENSE.md](LICENSE.md). Use it only to make MODs for *The End of History*. Selling MODs and redistributing the kit (modified or not) are not allowed. Forks on GitHub may be used only to make your own MODs or to propose fixes to this kit. Publishing or distributing a modified kit for others to use is not permitted.
