@@ -2206,8 +2206,8 @@ namespace HistoryKit
 	//      One violation refuses the whole MOD in the game, so each is an error here.
 	namespace GlbLimits
 	{
+		// 12/14 (owner): no limits per MOD (file count, total bytes, total image pixels); only the limits per file remain.
 		constexpr int64 MaxFileBytes = 64ll * 1024 * 1024;
-		constexpr int64 MaxModBytes = 512ll * 1024 * 1024;
 		constexpr int64 MaxTrianglesPerFile = 150000;
 		constexpr int64 MaxVerticesPerFile = 200000;
 		constexpr int32 MaxJointsPerSkin = 256;
@@ -2217,8 +2217,6 @@ namespace HistoryKit
 		constexpr int32 MaxImagesPerFile = 16;
 		constexpr int32 MaxTextureSize = 8192;
 		constexpr int32 WarnTextureSize = 2048;
-		constexpr int64 MaxTexturePixelsPerMod = 64ll * 1024 * 1024;
-		constexpr int32 MaxFilesPerMod = 256;
 		constexpr int64 SoldierPartTriangleWarning = 20000;
 	}
 
@@ -2597,7 +2595,7 @@ namespace HistoryKit
 		}
 
 		/**
-		 * Addendum 18 (12/6): the looks JSON as the game reads it. The .glb limits of the whole MOD folder (one violation refuses the MOD),
+		 * Addendum 18 (12/6): the looks JSON as the game reads it. The .glb limits of each file in the MOD folder (one violation refuses the MOD),
 		 * the soldier type rows of every DT_SoldierTypeList*.json (TypeName, SoldierLookOverride), SoldierLookTemplate.json and
 		 * UnitLookTemplate.json at the MOD root (ModFiles).
 		 */
@@ -2625,19 +2623,11 @@ namespace HistoryKit
 			{
 				Add(Out, EHistoryIssueSeverity::Error, TEXT("JS-GLB-GLTF"), FString::Printf(TEXT("%s: .gltf cannot be used. In Blender choose \"glTF Binary (.glb)\" when exporting%s."), *RelToFiles(F), Refused));
 			}
-			if (Glb.Num() > MaxFilesPerMod)
-			{
-				Add(Out, EHistoryIssueSeverity::Error, TEXT("JS-GLB-LIMIT"), FString::Printf(TEXT("Too many .glb files (%d / limit %d)%s. Combine parts into fewer files or delete unused .glb files from the MOD folder."), Glb.Num(), MaxFilesPerMod, Refused));
-				return;
-			}
-			int64 Bytes = 0, Pixels = 0;
 			for (const FString& F : Glb)
 			{
 				FGlbLimitStats S;
 				TArray<FString> Bad;
 				const bool bOk = InspectGlbLimits(F, S, Bad);
-				Bytes += S.Bytes;
-				Pixels += S.Pixels;
 				for (const FString& B : Bad)
 				{
 					Add(Out, EHistoryIssueSeverity::Error, TEXT("JS-GLB-LIMIT"), FString::Printf(TEXT("%s: %s%s."), *RelToFiles(F), *B.RightChop(B.Find(TEXT(": ")) + 2), Refused));
@@ -2655,8 +2645,6 @@ namespace HistoryKit
 						*RelToFiles(F), *FString::Join(S.LargeImages, TEXT(", ")), MaxTextureSize));
 				}
 			}
-			if (Bytes > MaxModBytes) Add(Out, EHistoryIssueSeverity::Error, TEXT("JS-GLB-LIMIT"), FString::Printf(TEXT("The .glb files are too large in total (%s bytes / limit %s)%s."), *Commas(Bytes), *Commas(MaxModBytes), Refused));
-			if (Pixels > MaxTexturePixelsPerMod) Add(Out, EHistoryIssueSeverity::Error, TEXT("JS-GLB-LIMIT"), FString::Printf(TEXT("The images are too large in total (%s pixels / limit %s)%s."), *Commas(Pixels), *Commas(MaxTexturePixelsPerMod), Refused));
 		}
 
 		/** Every DT_SoldierTypeList*.json of the MOD (sub folders too, not *_disabled.json, name order), as HistoryModSoldiersJson.cpp / CollectInvalidSoldierRows read them. */
