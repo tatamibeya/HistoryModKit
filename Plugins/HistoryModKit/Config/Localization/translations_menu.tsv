@@ -104,3 +104,4 @@ HistoryModKit,ExistNumbered	別の名前で作る（{0}）	用其他名称创建
 HistoryModKit,ExistOverwrite	上書きする	覆盖	覆蓋
 HistoryModKit,ExistCancel	やめる	取消	取消
 HistoryModKit,ExistDirty	{0} に保存していない変更があります。Saved/ReplacedLevels/ に移す前に保存しますか？	{0} 有未保存的更改。移到 Saved/ReplacedLevels/ 之前要保存吗？	{0} 有未儲存的變更。移到 Saved/ReplacedLevels/ 之前要儲存嗎？
+HistoryModKit,ContentsBattle	戦場を足すと、ゲームのその種類の戦場（野戦、街・城、村）がMODの戦場に入れ替わります。使わない戦場は、別のレベルを開いてから、コンテンツブラウザでそのレベルを消してください。	添加战场后，游戏中该类型的战场（野战、城市/城堡、村庄）会被替换为 MOD 的战场。不需要的战场，请先打开其他关卡，然后在内容浏览器中删除该关卡。	新增戰場後，遊戲中該類型的戰場（野戰、城市/城堡、村莊）會被替換為 MOD 的戰場。不需要的戰場，請先開啟其他關卡，然後在內容瀏覽器中刪除該關卡。

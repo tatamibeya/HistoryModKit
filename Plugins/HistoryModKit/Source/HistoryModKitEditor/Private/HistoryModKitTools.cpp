@@ -5115,6 +5115,7 @@ bool FHistoryModKitTools::ExportBattlefield(UWorld* World, ULevel* Level, TArray
 		return false;
 	}
 	Add(Out, EHistoryIssueSeverity::Info, TEXT("EX-BATTLEFIELD"), FString::Printf(TEXT("Written to Battlefield.json: %s (%s)"), *LevelPath, *Type));
+	WarnUneditedTemplate(Level, Out); // addendum 38: registered all the same (the guide has authors try the template first)
 	return true;
 }
 

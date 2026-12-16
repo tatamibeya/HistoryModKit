@@ -350,7 +350,11 @@ if not MOD:
     finish()
 else:
     if not SKIP_CHECK:
-        # Once per MOD: Battlefield.json rows whose level no longer exists (warning only).
+        # Once per MOD: Battlefield.json rows whose level no longer exists. The rows the kit wrote are removed (addendum 38);
+        # rows the author changed stay (warning only).
+        _e, _msgs = lib.remove_deleted_battlefield_rows(MOD)
+        log_messages(_msgs)
+        state["check_errors"] += _e
         _e, _msgs = lib.check_battlefield_json(MOD)
         log_messages(_msgs)
         state["check_errors"] += _e

@@ -276,6 +276,11 @@ namespace
 			.AutoWrapText(true)
 		];
 		Body->AddSlot().AutoHeight().Padding(8, 0, 0, 10)[ Checks ];
+		Body->AddSlot().AutoHeight().Padding(0, 0, 0, 10) // addendum 38
+		[
+			SNew(STextBlock).Text(LOCTEXT("ContentsBattle", "A battlefield in the MOD takes the place of the game's battlefields of that kind (field, town / castle or village). If you do not need one, open another level, then delete its level in the Content Browser."))
+			.AutoWrapText(true)
+		];
 		auto Close = [State](bool bOk)
 		{
 			State->bOk = bOk;
@@ -880,6 +885,7 @@ namespace
 			}
 			R.bLevelChecked = true;
 		}
+		FHistoryModKitTools::WarnUneditedTemplates(Mod, All); // addendum 38: every level of the MOD, open or not
 		TSet<FString> Seen; // the level check repeats the cook checks of the asset check
 		for (const FHistoryMarkerIssue& I : All)
 		{

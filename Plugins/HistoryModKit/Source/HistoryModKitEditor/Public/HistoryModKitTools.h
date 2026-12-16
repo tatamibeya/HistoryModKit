@@ -117,6 +117,21 @@ struct HISTORYMODKITEDITOR_API FHistoryModKitTools
 
 	static void CheckBattlefieldJsonLevels(const FString& ModName, TArray<FHistoryMarkerIssue>& Out);
 
+	// --- Addendum 38 (HistoryModKitTemplateCheck.cpp): battlefields that are still the kit's template ----------------------
+
+	/** The level's actors and values as sorted text lines (what "still the template" compares). */
+	static TArray<FString> DescribeLevelForTemplateCheck(const ULevel* Level);
+	/** True when the battlefield level is the same as a template version in Config/Templates. OutDifference: the first difference from the newest. */
+	static bool IsUneditedTemplate(const ULevel* Level, FString* OutDifference = nullptr);
+	/** Maintainer: write Config/Templates/<Version>/<template>.txt from a template level. Never overwrites. */
+	static bool WriteTemplateDescription(const ULevel* Level, const FString& Version, FString& OutFile);
+	/** Warning BF-TEMPLATE when Level is an unedited template. */
+	static void WarnUneditedTemplate(const ULevel* Level, TArray<FHistoryMarkerIssue>& Out);
+	/** The same for every level of the MOD (loads small levels that are not in memory). */
+	static void WarnUneditedTemplates(const FString& ModName, TArray<FHistoryMarkerIssue>& Out);
+	/** Packaging: drop the Battlefield.json rows the kit wrote for levels that no longer exist (rows the author changed stay). */
+	static void RemoveDeletedBattlefieldRows(const FString& ModName, TArray<FHistoryMarkerIssue>& Out);
+
 	/** Stage 3 for a finished MOD folder (ModOutput/<Mod>/): allowed files only, manifest present and matching. */
 	static void CheckPackage(const FString& ModOutputDir, TArray<FHistoryMarkerIssue>& Out);
 

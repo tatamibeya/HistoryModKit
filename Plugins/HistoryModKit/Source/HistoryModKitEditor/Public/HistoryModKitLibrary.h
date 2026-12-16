@@ -43,6 +43,22 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "History|MOD Kit")
 	static int32 CheckBattlefieldJson(const FString& ModName, TArray<FString>& Messages);
 
+	/** Addendum 38, packaging: drop the Battlefield.json rows the kit wrote for levels that no longer exist. Returns the number of errors. */
+	UFUNCTION(BlueprintCallable, Category = "History|MOD Kit")
+	static int32 RemoveDeletedBattlefieldRows(const FString& ModName, TArray<FString>& Messages);
+
+	/** Addendum 38: the "still the template" warnings of every level of the MOD (as Package MOD shows before it starts). */
+	UFUNCTION(BlueprintCallable, Category = "History|MOD Kit")
+	static void FindUneditedTemplates(const FString& ModName, TArray<FString>& Messages);
+
+	/** Maintainer: "" when the level is an unedited template, else the first difference. */
+	UFUNCTION(BlueprintCallable, Category = "History|MOD Kit|Test")
+	static FString DescribeTemplateDifference(const FString& LevelPackage);
+
+	/** Maintainer (Scripts/write_template_descriptions.py): write Config/Templates/<Version>/<template>.txt. Returns the file, "" when it was not written. */
+	UFUNCTION(BlueprintCallable, Category = "History|MOD Kit|Test")
+	static FString WriteTemplateDescription(const FString& LevelPackage, const FString& Version);
+
 	/** Fit the NavMeshBoundsVolume of a battlefield level to its bounds marker. */
 	UFUNCTION(BlueprintCallable, Category = "History|MOD Kit")
 	static bool FitNavBounds(UWorld* World, const FString& LevelPackage, FString& Message);

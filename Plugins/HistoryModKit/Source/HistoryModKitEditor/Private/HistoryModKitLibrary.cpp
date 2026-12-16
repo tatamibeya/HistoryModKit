@@ -550,6 +550,35 @@ int32 UHistoryModKitLibrary::CheckBattlefieldJson(const FString& ModName, TArray
 	return ToMessages(Issues, Messages);
 }
 
+int32 UHistoryModKitLibrary::RemoveDeletedBattlefieldRows(const FString& ModName, TArray<FString>& Messages)
+{
+	TArray<FHistoryMarkerIssue> Issues;
+	FHistoryModKitTools::RemoveDeletedBattlefieldRows(ModName, Issues);
+	return ToMessages(Issues, Messages);
+}
+
+void UHistoryModKitLibrary::FindUneditedTemplates(const FString& ModName, TArray<FString>& Messages)
+{
+	TArray<FHistoryMarkerIssue> Issues;
+	FHistoryModKitTools::WarnUneditedTemplates(ModName, Issues);
+	ToMessages(Issues, Messages);
+}
+
+FString UHistoryModKitLibrary::DescribeTemplateDifference(const FString& LevelPackage)
+{
+	const UWorld* World = LoadObject<UWorld>(nullptr, *(LevelPackage + TEXT(".") + FPackageName::GetShortName(LevelPackage)));
+	FString Difference = TEXT("cannot load the level");
+	if (World) FHistoryModKitTools::IsUneditedTemplate(World->PersistentLevel, &Difference);
+	return Difference;
+}
+
+FString UHistoryModKitLibrary::WriteTemplateDescription(const FString& LevelPackage, const FString& Version)
+{
+	const UWorld* World = LoadObject<UWorld>(nullptr, *(LevelPackage + TEXT(".") + FPackageName::GetShortName(LevelPackage)));
+	FString File;
+	return World && FHistoryModKitTools::WriteTemplateDescription(World->PersistentLevel, Version, File) ? File : FString();
+}
+
 FString UHistoryModKitLibrary::CopyAssetsWithRemap(const TArray<FString>& SourcePackages, const FString& DestFolder, TArray<FString>& Created)
 {
 	FString Error;

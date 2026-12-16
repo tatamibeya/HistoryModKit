@@ -1,0 +1,39 @@
+HistoryArmySpawnMarker_0 class=/Script/HistoryModMarkers.HistoryArmySpawnMarker label=ArmySpawnMarker_Attack_01_West parent=
+HistoryArmySpawnMarker_0.bPivotOnGround[0]=True
+HistoryArmySpawnMarker_0:Root class=/Script/Engine.SceneComponent
+HistoryArmySpawnMarker_0:Root.RelativeLocation[0]=(X=-9000.000000,Y=0.000000,Z=0.000108)
+HistoryArmySpawnMarker_1 class=/Script/HistoryModMarkers.HistoryArmySpawnMarker label=ArmySpawnMarker_Defence_01 parent=
+HistoryArmySpawnMarker_1.bPivotOnGround[0]=True
+HistoryArmySpawnMarker_1.Side[0]=Defending
+HistoryArmySpawnMarker_1:Root class=/Script/Engine.SceneComponent
+HistoryArmySpawnMarker_1:Root.RelativeLocation[0]=(X=6000.000000,Y=0.000000,Z=0.000108)
+HistoryArmySpawnMarker_1:Root.RelativeRotation[0]=(Pitch=0.000000,Yaw=180.000000,Roll=0.000000)
+HistoryBattleBoundsMarker_0 class=/Script/HistoryModMarkers.HistoryBattleBoundsMarker label=BattleBoundsMarker parent=
+HistoryBattleBoundsMarker_0.BattlefieldType[0]=Village
+HistoryBattleBoundsMarker_0.HalfExtent[0]=(X=14000.000000,Y=14000.000000,Z=4000.000000)
+HistoryBattleBoundsMarker_0:Root class=/Script/Engine.SceneComponent
+HistoryBattleBoundsMarker_0:Root.RelativeLocation[0]=(X=0.000000,Y=0.000000,Z=1000.000000)
+HistoryDuelMarker_0 class=/Script/HistoryModMarkers.HistoryDuelMarker label=DuelMarker_01 parent=
+HistoryDuelMarker_0:Root class=/Script/Engine.SceneComponent
+HistoryGateMarker_0 class=/Script/HistoryModMarkers.HistoryGateMarker label=GateMarker_ResistanceBase_01 parent=
+HistoryGateMarker_0.GateKind[0]=ResistanceBase
+HistoryGateMarker_0:Root class=/Script/Engine.SceneComponent
+HistoryGateMarker_0:Root.RelativeLocation[0]=(X=8000.000000,Y=0.000000,Z=0.000000)
+HistoryGateMarker_0:Root.RelativeRotation[0]=(Pitch=0.000000,Yaw=180.000000,Roll=0.000000)
+HistoryGateMarker_0:Root.RelativeScale3D[0]=(X=0.246000,Y=0.246000,Z=0.246000)
+HistoryKillZMarker_0 class=/Script/HistoryModMarkers.HistoryKillZMarker label=KillZMarker parent=
+HistoryKillZMarker_0:Root class=/Script/Engine.SceneComponent
+HistoryKillZMarker_0:Root.RelativeLocation[0]=(X=0.000000,Y=0.000000,Z=-3500.000000)
+NavMeshBoundsVolume_0 brush=X=100.000 Y=100.000 Z=100.000
+NavMeshBoundsVolume_0 class=/Script/NavigationSystem.NavMeshBoundsVolume label=NavMeshBounds parent=
+NavMeshBoundsVolume_0.bHidden[0]=False
+NavMeshBoundsVolume_0.BrushType[0]=Brush_Add
+NavMeshBoundsVolume_0:BrushComponent0 class=/Script/Engine.BrushComponent
+NavMeshBoundsVolume_0:BrushComponent0.RelativeLocation[0]=(X=0.000000,Y=0.000000,Z=1000.000000)
+NavMeshBoundsVolume_0:BrushComponent0.RelativeScale3D[0]=(X=140.000000,Y=140.000000,Z=40.000000)
+StaticMeshActor_0 class=/Script/Engine.StaticMeshActor label=Ground (replace with your terrain) parent=
+StaticMeshActor_0:StaticMeshComponent0 class=/Script/Engine.StaticMeshComponent
+StaticMeshActor_0:StaticMeshComponent0.bUseDefaultCollision[0]=False
+StaticMeshActor_0:StaticMeshComponent0.OverrideMaterials[0]=("/Script/Engine.Material'/HistoryModKit/Materials/M_KitWorldGrid.M_KitWorldGrid'")
+StaticMeshActor_0:StaticMeshComponent0.RelativeScale3D[0]=(X=300.000000,Y=300.000000,Z=1.000000)
+StaticMeshActor_0:StaticMeshComponent0.StaticMesh[0]=/Script/Engine.StaticMesh'/Engine/BasicShapes/Plane.Plane'

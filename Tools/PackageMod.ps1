@@ -192,7 +192,10 @@ $env:MODKIT_NAVCACHE = Join-Path $Kit "Saved\KitNavCache\$ModName"
 $env:MODKIT_NOCACHE = $(if ($NoNavCache) { "1" } else { "0" })
 # -ExecCmds "py ..." (not -ExecutePythonScript, which closes the editor before the script's tick callback runs).
 $scriptL = (Join-Path $Kit 'Scripts\kit_package_levels.py') -replace '\\', '/'
-Start-Process -Wait -FilePath $Editor -ArgumentList "`"$Project`"", "-ExecCmds=`"py $scriptL`"", "-RenderOffscreen", "-unattended", "-nosplash", "-NoLiveCoding", "-nosound", "-abslog=`"$log2`""
+# Not Start-Process -Wait: it also waits for what the editor started (the Zen server, UnrealTraceServer), which stays up
+# while any other Unreal editor is open, so the packaging would never go on. Wait for the editor itself only.
+$edProc = Start-Process -PassThru -FilePath $Editor -ArgumentList "`"$Project`"", "-ExecCmds=`"py $scriptL`"", "-RenderOffscreen", "-unattended", "-nosplash", "-NoLiveCoding", "-nosound", "-abslog=`"$log2`""
+$edProc.WaitForExit()
 $step3At = Select-String -Path $log2 -Pattern "KITPKG ==== step 3" -ErrorAction SilentlyContinue | Select-Object -First 1
 $allLines = @(Select-String -Path $log2 -Pattern "KITCHECK" -ErrorAction SilentlyContinue | Where-Object { $_.Line -notmatch "LogInit: Display: " })
 function ShowLines($sel) { foreach ($m in $sel) { $l = ($m.Line -split "KITCHECK ", 2)[1]; if ($l -like "ERROR*") { Write-Host $l -ForegroundColor Red } elseif ($l -like "WARN*") { Write-Host $l -ForegroundColor Yellow } else { Write-Host $l } } }
@@ -326,15 +329,61 @@ if ($count -gt 0) {
 # --- 12/10 (owner): install to the game's MOD folder (Documents\TheEndOfHistory\MOD\<Mod>\) ------------------------
 # Only after all 6 steps. ModOutput stays as it is. Only the files the kit put there last time are replaced (the list is in
 # .historykit_installed.txt there); the author's own files in that folder are kept. Documents comes from Windows' known
-# folder (it follows OneDrive). Test hooks: HISTORYKIT_GAME_MOD_ROOT (another folder), HISTORYKIT_TEST_GAME_RUNNING=1,
+# folder (it follows OneDrive). Test hooks: HISTORYKIT_GAME_MOD_ROOT (another folder), HISTORYKIT_TEST_GAME_RUNNING=1|0,
 # HISTORYKIT_TEST_ANSWER=Y|N (the first-time question).
+# mod.json in the game's MOD folder also holds what the game's upload screen writes (title, description, publishedFileId =
+# the Workshop item). Package MOD must not lose it: without the ID the next upload makes a second Workshop item.
+# Reads UTF-8 (with or without BOM) and UTF-16 LE/BE (the game writes UTF-16 LE when the text is not plain ASCII).
+# Returns the text, the encoding (to write it back the same way) and the parsed object; throws when it cannot be read.
+function Read-ModJson([string]$path) {
+  $b = [System.IO.File]::ReadAllBytes($path)
+  $skip = 0
+  if ($b.Length -ge 2 -and $b[0] -eq 0xFF -and $b[1] -eq 0xFE) { $enc = New-Object System.Text.UnicodeEncoding($false, $true, $true); $skip = 2 }
+  elseif ($b.Length -ge 2 -and $b[0] -eq 0xFE -and $b[1] -eq 0xFF) { $enc = New-Object System.Text.UnicodeEncoding($true, $true, $true); $skip = 2 }
+  elseif ($b.Length -ge 3 -and $b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq 0xBF) { $enc = New-Object System.Text.UTF8Encoding($true, $true); $skip = 3 }
+  else { $enc = New-Object System.Text.UTF8Encoding($false, $true) }
+  $text = $enc.GetString($b, $skip, $b.Length - $skip)
+  if (-not $text.TrimStart().StartsWith("{")) { throw "it is not a JSON object" }
+  $obj = ConvertFrom-Json -InputObject $text
+  if ($obj -isnot [System.Management.Automation.PSCustomObject]) { throw "it is not a JSON object" }
+  return @{ Encoding = $enc; Object = $obj }
+}
+# The kit's mod.json and the one in the game's folder -> what to write there.
+#   publishedFileId: the game's value always wins (the kit's only when the game has none); always a string (the game cannot read a number).
+#   title, description: the kit's value, but the game's when the kit's is empty or (title) still the MOD's folder name.
+#   other keys: the kit's value; a key that only the game's file has, or that is empty in the kit's, is kept.
+# Returns the merged object, whether it differs from the game's, and the keys whose game value was replaced.
+function Merge-ModJson($kitObj, $gameObj, [string]$mod) {
+  $isEmpty = { param($v) ($null -eq $v) -or ($v -is [string] -and $v.Trim() -eq "") }
+  $out = [ordered]@{}; $changed = $false; $replaced = @()
+  foreach ($q in $gameObj.PSObject.Properties) { $out[$q.Name] = $q.Value }
+  foreach ($q in $kitObj.PSObject.Properties) {
+    $k = $q.Name
+    $hasGame = $out.Contains($k) -and -not (& $isEmpty $out[$k])
+    if ($hasGame) {
+      if ($k -eq "publishedFileId" -or (& $isEmpty $q.Value) -or ($k -eq "title" -and $q.Value -eq $mod)) { continue }
+      if ((ConvertTo-Json -InputObject $out[$k] -Depth 50 -Compress) -ceq (ConvertTo-Json -InputObject $q.Value -Depth 50 -Compress)) { continue }
+      $replaced += $k
+    } elseif ($out.Contains($k) -and (& $isEmpty $q.Value)) { continue }
+    $out[$k] = $q.Value; $changed = $true
+  }
+  if ($out.Contains("publishedFileId") -and $null -ne $out["publishedFileId"] -and $out["publishedFileId"] -isnot [string]) { $out["publishedFileId"] = [string]$out["publishedFileId"]; $changed = $true }
+  return @{ Object = $out; Changed = $changed; Replaced = $replaced }
+}
+# Write the merged mod.json in the encoding the game's file had. The old file stays as mod.json.bak_<time> (the newest 3 are kept).
+function Write-MergedModJson([string]$path, $merged, $enc) {
+  $dir = Split-Path $path
+  Copy-Item -LiteralPath $path -Destination (Join-Path $dir ("mod.json.bak_" + (Get-Date -Format "yyyyMMdd_HHmmss_fff"))) -Force
+  [System.IO.File]::WriteAllText($path, (ConvertTo-Json -InputObject $merged -Depth 50), $enc)
+  Get-ChildItem -LiteralPath $dir -File | Where-Object { $_.Name -match '^mod\.json\.bak_\d{8}_\d{6}_\d{3}$' } | Sort-Object Name -Descending | Select-Object -Skip 3 | ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force }
+}
 function Install-ToGame {
   $root = $env:HISTORYKIT_GAME_MOD_ROOT
   if (-not $root) { $root = Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::MyDocuments)) "TheEndOfHistory\MOD" }
   $dest = Join-Path $root $ModName
   $record = Join-Path $dest ".historykit_installed.txt"
   $script:InstallDest = $dest
-  $running = ($env:HISTORYKIT_TEST_GAME_RUNNING -eq "1") -or [bool](Get-Process -Name "History_Game*" -ErrorAction SilentlyContinue)
+  $running = if ($env:HISTORYKIT_TEST_GAME_RUNNING) { $env:HISTORYKIT_TEST_GAME_RUNNING -eq "1" } else { [bool](Get-Process -Name "History_Game*" -ErrorAction SilentlyContinue) }
   if ($running) {
     Write-Host "The game is running, so the MOD was not copied to the game's MOD folder." -ForegroundColor Yellow
     Write-Host "Close the game, then put the folder $Out in $root yourself, or choose Package MOD... again." -ForegroundColor Yellow
@@ -353,6 +402,22 @@ function Install-ToGame {
   }
   $new = @(Get-ChildItem $Out -Recurse -File | ForEach-Object { $_.FullName.Substring($Out.Length + 1) })
   $old = @(); if (Test-Path $record) { $old = @(Get-Content $record -Encoding UTF8 | Where-Object { $_ -and -not $_.StartsWith("#") }) }
+  # mod.json is merged, never copied over or removed (see Read-ModJson). Read both files before anything is changed.
+  $old = @($old | Where-Object { $_ -ne "mod.json" })
+  $gameJson = Join-Path $dest "mod.json"
+  $merge = $null
+  if ((Test-Path -LiteralPath $gameJson) -and ($new -contains "mod.json")) {
+    try { $g = Read-ModJson $gameJson } catch {
+      Write-Host "The mod.json in the game's MOD folder cannot be read ($($_.Exception.Message)), so the MOD was not copied there. Nothing there was changed." -ForegroundColor Yellow
+      Write-Host "It can hold the number of your Steam Workshop item (publishedFileId). Repair $gameJson, or move it somewhere else if you do not need it, then choose Package MOD... again." -ForegroundColor Yellow
+      return $false
+    }
+    try { $k = Read-ModJson (Join-Path $Out "mod.json") } catch {
+      Write-Host "The mod.json in this MOD's ModFiles folder cannot be read ($($_.Exception.Message)), so the MOD was not copied to the game's MOD folder. Repair it, then choose Package MOD... again." -ForegroundColor Yellow
+      return $false
+    }
+    $merge = Merge-ModJson $k.Object $g.Object $ModName
+  }
   try {
     # A file the game (or another program) has open: stop before anything is changed.
     foreach ($rel in @($old + $new | Select-Object -Unique)) {
@@ -362,6 +427,11 @@ function Install-ToGame {
     New-Item -ItemType Directory -Force $dest | Out-Null
     foreach ($rel in $old) { if ($new -notcontains $rel) { $f = Join-Path $dest $rel; if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Force } } }
     foreach ($rel in $new) {
+      if ($rel -eq "mod.json" -and $merge) {
+        if ($merge.Changed) { Write-MergedModJson $gameJson $merge.Object $g.Encoding }
+        foreach ($r in $merge.Replaced) { Write-Host "mod.json in the game's MOD folder: $r was replaced with the value in ModFiles\mod.json (the old file is kept there as mod.json.bak_...)." }
+        continue
+      }
       $d = Join-Path $dest $rel
       New-Item -ItemType Directory -Force (Split-Path $d) | Out-Null
       Copy-Item -LiteralPath (Join-Path $Out $rel) -Destination $d -Force
@@ -381,6 +451,9 @@ Write-Host ("Time per step: {0}; total {1}s" -f ($script:StepTimes -join ", "), 
 Write-Host ""
 Write-Host "All 6 steps are finished." -ForegroundColor Green
 Write-Host "Your MOD: $Out" -ForegroundColor Green
+# Addendum 38: say again which battlefields are still the template (the warning of step 2 has scrolled away by now).
+$tpl = @($allLines | Where-Object { $_.Line -match "KITCHECK WARN\S* BF-TEMPLATE " } | ForEach-Object { ($_.Line -split "BF-TEMPLATE ", 2)[1] } | Select-Object -Unique)
+foreach ($l in $tpl) { Write-Host "Note: $l" -ForegroundColor Yellow }
 $installed = $false
 if ($NoInstall) {
   Write-Host "Not copied to the game's MOD folder (Install to game MOD folder is off)."
