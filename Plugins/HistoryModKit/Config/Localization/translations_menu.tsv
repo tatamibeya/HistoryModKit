@@ -91,6 +91,8 @@ HistoryModKit,PrecheckErrTitle	Package MOD: パッケージできません	Packa
 HistoryModKit,PrecheckWarnTitle	Package MOD: 警告	Package MOD：警告	Package MOD：警告
 HistoryModKit,PrecheckErrText	次のエラーがあるため、MOD「{0}」はパッケージできません（{1} 件）。直してから、もう一度 Package MOD... を選んでください。エディタは閉じません。	由于存在以下错误（{1} 个），无法打包 MOD“{0}”。请修正后再次选择 Package MOD...。编辑器不会关闭。	由於存在以下錯誤（{1} 個），無法封裝 MOD「{0}」。請修正後再次選擇 Package MOD...。編輯器不會關閉。
 HistoryModKit,PrecheckWarnText	MOD「{0}」に次の警告があります（{1} 件）。無視してパッケージを続けますか？	MOD“{0}”有以下警告（{1} 个）。要忽略它们并继续打包吗？	MOD「{0}」有以下警告（{1} 個）。要忽略它們並繼續封裝嗎？
+HistoryModKit,PrecheckLevelDone	検査したもの: MOD のアセットと、開いているレベル。この一覧はメッセージログの History MOD Kit にも残ります。	已检查：MOD 的资源和当前打开的关卡。此列表也保存在消息日志 > History MOD Kit 中。	已檢查：MOD 的資源和目前開啟的關卡。此列表也保存在訊息記錄 > History MOD Kit 中。
+HistoryModKit,PrecheckLevelNot	検査したもの: MOD のアセット（この MOD のレベルを開いていないので、ここではレベルを検査していません。レベルはパッケージの2段階目で検査されます）。この一覧はメッセージログの History MOD Kit にも残ります。	已检查：MOD 的资源（未打开此 MOD 的关卡，因此这里没有检查关卡；关卡会在打包的第 2 步检查）。此列表也保存在消息日志 > History MOD Kit 中。	已檢查：MOD 的資源（未開啟此 MOD 的關卡，因此這裡沒有檢查關卡；關卡會在封裝的第 2 步檢查）。此列表也保存在訊息記錄 > History MOD Kit 中。
 HistoryModKit,PrecheckClose	閉じる	关闭	關閉
 HistoryModKit,PrecheckContinue	続ける	继续	繼續
 HistoryModKit,PrecheckCancel	やめる	取消	取消
@@ -103,11 +105,3 @@ HistoryModKit,ExistOverwrite	上書きする	覆盖	覆蓋
 HistoryModKit,ExistCancel	やめる	取消	取消
 HistoryModKit,ExistDirty	{0} に保存していない変更があります。Saved/ReplacedLevels/ に移す前に保存しますか？	{0} 有未保存的更改。移到 Saved/ReplacedLevels/ 之前要保存吗？	{0} 有未儲存的變更。移到 Saved/ReplacedLevels/ 之前要儲存嗎？
 HistoryModKit,ContentsBattle	戦場を足すと、ゲームのその種類の戦場（野戦、街・城、村）がMODの戦場に入れ替わります。使わない戦場は、別のレベルを開いてから、コンテンツブラウザでそのレベルを消してください。	添加战场后，游戏中该类型的战场（野战、城市/城堡、村庄）会被替换为 MOD 的战场。不需要的战场，请先打开其他关卡，然后在内容浏览器中删除该关卡。	新增戰場後，遊戲中該類型的戰場（野戰、城市/城堡、村莊）會被替換為 MOD 的戰場。不需要的戰場，請先開啟其他關卡，然後在內容瀏覽器中刪除該關卡。
-HistoryModKit,PrecheckSecMod	MOD 全体	整个 MOD	整個 MOD
-HistoryModKit,PrecheckSecLevel	レベル: {0}	关卡：{0}	關卡：{0}
-HistoryModKit,PrecheckNoLevel	検査したもの: MOD のアセット（この MOD にレベルはありません）。この一覧はメッセージログの History MOD Kit にも残ります。	已检查：MOD 的资源（此 MOD 没有关卡）。此列表也保存在消息日志 > History MOD Kit 中。	已檢查：MOD 的資源（此 MOD 沒有關卡）。此列表也保存在訊息記錄 > History MOD Kit 中。
-HistoryModKit,PrecheckAllLevels	検査したもの: MOD のアセットと、すべてのレベル（{0} 個）。この一覧はメッセージログの History MOD Kit にも残ります。	已检查：MOD 的资源和所有关卡（{0} 个）。此列表也保存在消息日志 > History MOD Kit 中。	已檢查：MOD 的資源和所有關卡（{0} 個）。此列表也保存在訊息記錄 > History MOD Kit 中。
-HistoryModKit,PrecheckSomeLevels	検査したもの: MOD のアセットと、{1} 個のレベルのうち {0} 個（パッケージの2段階目ですべて検査されます）。この一覧はメッセージログの History MOD Kit にも残ります。	已检查：MOD 的资源和 {1} 个关卡中的 {0} 个（打包的第 2 步会检查所有关卡）。此列表也保存在消息日志 > History MOD Kit 中。	已檢查：MOD 的資源和 {1} 個關卡中的 {0} 個（封裝的第 2 步會檢查所有關卡）。此列表也保存在訊息記錄 > History MOD Kit 中。
-HistoryModKit,PrecheckLevels	MOD のすべてのレベルを検査しています	正在检查 MOD 的所有关卡	正在檢查 MOD 的所有關卡
-HistoryModKit,PrecheckLevelStep	MOD のレベルを検査しています: {0}（{1} / {2}）	正在检查 MOD 的关卡：{0}（{1} / {2}）	正在檢查 MOD 的關卡：{0}（{1} / {2}）
-HistoryModKit,HostMapOpened	これは、キットが裏で使うレベルです（Bake Navmesh と Package MOD で使います）。作業用ではないので、自分の MOD のレベル（/<自分の MOD>/Maps/）を開いてください。このレベルを保存するか聞かれたら、「保存しない」を選んでください。	这是套件在后台使用的关卡（用于 Bake Navmesh 和 Package MOD），不是用来编辑的。请打开自己 MOD 的关卡（/<自己的 MOD>/Maps/）。如果询问是否保存此关卡，请选择“不保存”。	這是套件在背景使用的關卡（用於 Bake Navmesh 和 Package MOD），不是用來編輯的。請開啟自己 MOD 的關卡（/<自己的 MOD>/Maps/）。如果詢問是否儲存此關卡，請選擇「不儲存」。

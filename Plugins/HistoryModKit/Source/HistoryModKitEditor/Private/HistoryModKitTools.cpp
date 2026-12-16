@@ -6432,29 +6432,12 @@ namespace HistoryKit
 			const FRow* R = Rows.Find(M->SpotID.ToString());
 			if (R && TypeOf(M) == EHistorySpotType::City) TownAreas.Add(R->Area.TrimStartAndEnd());
 		}
-		// 12/16: an area the table does not have comes first: it is the real cause when the MOD forgot its DT_TradingArea, and
-		// when the table is in another MOD (an extension of it) the areas without a town below are not the ones the game uses.
-		TArray<FString> Unknown;
-		for (const AHistorySpotMarker* M : Spots)
-		{
-			const FRow* R = Rows.Find(M->SpotID.ToString());
-			const FString A = R ? R->Area.TrimStartAndEnd() : FString();
-			if (!A.IsEmpty() && !Areas.Contains(A)) Unknown.AddUnique(A);
-		}
-		Unknown.Sort();
-		if (Unknown.Num() > 0)
-		{
-			Add(Out, EHistoryIssueSeverity::Warning, TEXT("WD-SANDBOX-AREA"), FString::Printf(TEXT("DT_TradingArea of this MOD does not have these trading areas of its spots: %s. Add them in DT_TradingArea_fullReplace.json. If another MOD that is used together with this one has the table, this is fine."), *FString::Join(Unknown, TEXT(", "))));
-		}
-		TArray<FString> NoTown;
-		bool bAnyTown = false;
 		for (const FString& A : Areas)
 		{
-			if (TownAreas.Contains(A)) bAnyTown = true; else NoTown.Add(A);
-		}
-		if (NoTown.Num() > 0 && (bAnyTown || Unknown.Num() == 0))
-		{
-			Add(Out, EHistoryIssueSeverity::Warning, TEXT("WD-SANDBOX-AREA"), FString::Printf(TEXT("These trading areas have no town: %s. In a sandbox game, a country that gets one of them will have no capital."), *FString::Join(NoTown, TEXT(", "))));
+			if (!TownAreas.Contains(A))
+			{
+				Add(Out, EHistoryIssueSeverity::Warning, TEXT("WD-SANDBOX-AREA"), FString::Printf(TEXT("Trading area \"%s\" has no town. In a sandbox game, a country that gets this trading area will have no capital."), *A));
+			}
 		}
 
 		// B. Spots the owners can reach from the towns (capitals), the way the sandbox spreads them.

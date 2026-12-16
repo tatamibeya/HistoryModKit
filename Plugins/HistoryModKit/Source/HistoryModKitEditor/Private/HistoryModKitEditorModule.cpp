@@ -172,17 +172,15 @@ namespace
 		FSlateNotificationManager::Get().AddNotification(Info);
 	}
 
-	/** Where: text before each finding (same order as Issues), e.g. the level of a finding whose level is not open. */
-	void Report(const FString& Title, const TArray<FHistoryMarkerIssue>& Issues, const TArray<FString>& Where = {})
+	void Report(const FString& Title, const TArray<FHistoryMarkerIssue>& Issues)
 	{
 		FMessageLog Log(LogName);
 		Log.NewPage(FText::FromString(Title));
-		for (int32 Index = 0; Index < Issues.Num(); ++Index)
+		for (const FHistoryMarkerIssue& I : Issues)
 		{
-			const FHistoryMarkerIssue& I = Issues[Index];
 			TSharedRef<FTokenizedMessage> Msg = I.Severity == EHistoryIssueSeverity::Error ? Log.Error()
 				: I.Severity == EHistoryIssueSeverity::Warning ? Log.Warning() : Log.Info();
-			Msg->AddToken(FTextToken::Create(FText::FromString(I.Code + TEXT("  ") + (Where.IsValidIndex(Index) ? Where[Index] : FString()))));
+			Msg->AddToken(FTextToken::Create(FText::FromString(I.Code + TEXT("  "))));
 			if (const AActor* A = I.Actor.Get())
 			{
 				Msg->AddToken(FActorToken::Create(A->GetPathName(), A->GetActorGuid(), FText::FromString(A->GetActorLabel())));
@@ -463,7 +461,6 @@ namespace
 
 	void UpdateNavAutoForMap()
 	{
-		if (FHistoryModKitWorkspace::bKitSwitchingMaps) return; // the kit's own host maps: the kit sets it as it needs
 		const bool bMod = FHistoryModKitWorkspace::IsModLevelWorld(EditorWorld());
 		if (bMod && !bKitNavAutoOff)
 		{
@@ -857,118 +854,45 @@ namespace
 	struct FPackagePrecheck
 	{
 		TArray<FHistoryMarkerIssue> Issues;
-		TArray<FString> Levels;  // same order as Issues: the level's short name, or empty (the MOD's assets and files)
-		TArray<FString> Who;     // same order: the actor's label ("+N": the same finding on N more actors), or empty
-		TArray<FString> Where;   // same order: for the Message Log, for findings whose actor cannot be clicked
 		int32 Errors = 0;
 		int32 Warnings = 0;
-		int32 LevelsChecked = 0;
-		int32 LevelsTotal = 0;
-		bool bCancelled = false; // the author cancelled the save before the other levels were checked
+		bool bLevelChecked = false;
 	};
 
-	/**
-	 * The checks Package MOD runs before the editor closes: the MOD's assets and, since 12/16, every level of the MOD, open or
-	 * not. The levels are checked as they are saved, one after the other in the kit's host map (as step 2 of PackageMod), so the
-	 * open level is saved first and opened again afterwards; a level that has not changed since its last check is not loaded.
-	 */
+	/** 12/9: the checks Package MOD runs before the editor closes (asset check, and Check This Level when the open level is this MOD's). */
 	FPackagePrecheck RunPackagePrecheck(const FString& Mod)
 	{
 		FPackagePrecheck R;
-		auto HasUnsaved = []()
-		{
-			const UWorld* W = EditorWorld();
-			if (!W) return false;
-			for (const ULevel* L : W->GetLevels()) if (L && L->GetOutermost()->IsDirty()) return true;
-			return false;
-		};
-		if (HasUnsaved() && !FApp::IsUnattended() && !FEditorFileUtils::SaveDirtyPackages(true, true, true, false, false, false))
-		{
-			R.bCancelled = true;
-			return R;
-		}
-
-		TArray<FHistoryMarkerIssue> Assets;
-		FHistoryModKitTools::CheckModAssets(Mod, Assets);
-		TArray<FHistoryLevelCheck> Checks;
-		for (const FString& L : UHistoryModKitLibrary::ListModLevels(Mod)) Checks.AddDefaulted_GetRef().LevelPackage = L;
-
+		TArray<FHistoryMarkerIssue> All;
+		FHistoryModKitTools::CheckModAssets(Mod, All);
 		ULevel* Level = WorkLevel();
 		UWorld* World = EditorWorld();
-		const FString OpenLevel = Level ? Level->GetOutermost()->GetName() : FString();
-		// "Don't Save" was chosen (or the level was never saved): the open map must stay as it is, or the edits would be lost. The
-		// open level is checked as it is now, with the working navmesh; the others only when their last result still holds
-		// (step 2 of packaging checks them all anyway).
-		const bool bKeepOpen = HasUnsaved() || !GEditor || GEditor->PlayWorld;
-		if (bKeepOpen && Level && FHistoryModKitTools::GetModNameOfPackage(OpenLevel) == Mod)
+		if (Level && World && FHistoryModKitTools::GetModNameOfPackage(Level->GetOutermost()->GetName()) == Mod)
 		{
-			FHistoryLevelCheck* Open = Checks.FindByPredicate([&OpenLevel](const FHistoryLevelCheck& C) { return C.LevelPackage == OpenLevel; });
-			if (!Open)
-			{
-				Open = &Checks.AddDefaulted_GetRef();
-				Open->LevelPackage = OpenLevel;
-			}
 			RebuildWorkingNav(World);
-			if (FHistoryModKitWorkspace::IsWorldLevel(Level))
+			TArray<AHistoryModMarker*> Markers;
+			UHistoryMarkerRules::GatherMarkers(Level, Markers);
+			const bool bWorld = !FHistoryModKitTools::FindBattleBounds(Level)
+				&& Markers.ContainsByPredicate([](const AHistoryModMarker* M) { return M->GetMarkerKind() >= EHistoryMarkerKind::WorldStart; });
+			if (bWorld)
 			{
 				const FString SpotJson = FHistoryModKitTools::GetModFilesDir(Mod) / TEXT("Json") / TEXT("DT_SpotList.json");
-				FHistoryModKitTools::CheckWorldLevel(World, Level, FPaths::FileExists(SpotJson) ? SpotJson : FString(), Open->Issues);
+				FHistoryModKitTools::CheckWorldLevel(World, Level, FPaths::FileExists(SpotJson) ? SpotJson : FString(), All);
 			}
 			else
 			{
-				FHistoryModKitTools::CheckBattlefieldLevel(World, Level, Open->Issues);
+				FHistoryModKitTools::CheckBattlefieldLevel(World, Level, All);
 			}
-			for (const FHistoryMarkerIssue& I : Open->Issues)
-			{
-				const AActor* A = I.Actor.Get();
-				Open->Labels.Add(A ? A->GetActorLabel() : FString());
-				Open->ActorPaths.Add(FSoftObjectPath(A));
-			}
-			Open->bChecked = true;
+			R.bLevelChecked = true;
 		}
-		TArray<FHistoryLevelCheck*> ToCheck;
-		for (FHistoryLevelCheck& C : Checks)
-		{
-			if (!C.bChecked && !FHistoryModKitWorkspace::LoadLevelCheck(C)) ToCheck.Add(&C);
-		}
-		if (ToCheck.Num() > 0 && !bKeepOpen)
-		{
-			FHistoryModKitWorkspace::CheckLevels(ToCheck, World ? World->GetOutermost()->GetName() : FString());
-		}
-		R.LevelsTotal = Checks.Num();
-		// The findings of the open level can be clicked in the Message Log.
-		for (FHistoryLevelCheck& C : Checks)
-		{
-			if (C.LevelPackage != OpenLevel) continue;
-			for (int32 i = 0; i < C.Issues.Num(); ++i) C.Issues[i].Actor = Cast<AActor>(C.ActorPaths[i].ResolveObject());
-		}
-		FHistoryModKitTools::WarnUneditedTemplates(Mod, Assets); // addendum 38: every level of the MOD, open or not
-
-		// One list: the MOD's assets and files, then each level. The level checks repeat the cook checks of the asset check.
-		TMap<FString, int32> Seen;
-		auto Add = [&R, &Seen](const FHistoryMarkerIssue& I, const FString& LevelName, const FString& Label, bool bOpen)
+		FHistoryModKitTools::WarnUneditedTemplates(Mod, All); // addendum 38: every level of the MOD, open or not
+		TSet<FString> Seen; // the level check repeats the cook checks of the asset check
+		for (const FHistoryMarkerIssue& I : All)
 		{
 			const FString Key = FString::Printf(TEXT("%d %s %s"), (int32)I.Severity, *I.Code, *I.Message);
-			if (Seen.Contains(TEXT("|") + Key)) return;
-			if (int32* More = Seen.Find(LevelName + TEXT("|") + Key)) { ++*More; return; }
-			Seen.Add(LevelName + TEXT("|") + Key, 0);
+			if (Seen.Contains(Key)) continue;
+			Seen.Add(Key);
 			R.Issues.Add(I);
-			R.Levels.Add(LevelName);
-			R.Who.Add(Label);
-			R.Where.Add(LevelName.IsEmpty() || (bOpen && I.Actor.IsValid()) ? FString()
-				: FString::Printf(TEXT("[%s] %s"), *LevelName, Label.IsEmpty() ? TEXT("") : *FString::Printf(TEXT("[%s] "), *Label)));
-		};
-		for (const FHistoryMarkerIssue& I : Assets) Add(I, FString(), I.Actor.IsValid() ? I.Actor->GetActorLabel() : FString(), true);
-		for (const FHistoryLevelCheck& C : Checks)
-		{
-			if (!C.bChecked) continue;
-			++R.LevelsChecked;
-			for (int32 i = 0; i < C.Issues.Num(); ++i) Add(C.Issues[i], FPackageName::GetShortName(C.LevelPackage), C.Labels[i], C.LevelPackage == OpenLevel);
-		}
-		for (int32 i = 0; i < R.Issues.Num(); ++i)
-		{
-			const int32 More = Seen.FindRef(FString::Printf(TEXT("%s|%d %s %s"), *R.Levels[i], (int32)R.Issues[i].Severity, *R.Issues[i].Code, *R.Issues[i].Message));
-			if (More > 0 && !R.Who[i].IsEmpty()) R.Who[i] += FString::Printf(TEXT(" +%d"), More);
 		}
 		R.Errors = FHistoryModKitTools::CountIssues(R.Issues, EHistoryIssueSeverity::Error);
 		R.Warnings = FHistoryModKitTools::CountIssues(R.Issues, EHistoryIssueSeverity::Warning);
@@ -984,22 +908,12 @@ namespace
 			.SizingRule(ESizingRule::Autosized).SupportsMaximize(false).SupportsMinimize(false);
 		TWeakPtr<SWindow> Weak = Window;
 		TSharedRef<SScrollBox> List = SNew(SScrollBox);
-		const FString* Section = nullptr;
-		for (int32 Index = 0; Index < Pre.Issues.Num(); ++Index)
+		for (const FHistoryMarkerIssue& I : Pre.Issues)
 		{
-			const FHistoryMarkerIssue& I = Pre.Issues[Index];
 			const bool bShow = bErrors ? I.Severity == EHistoryIssueSeverity::Error : I.Severity == EHistoryIssueSeverity::Warning;
 			if (!bShow) continue;
-			if (!Section || *Section != Pre.Levels[Index])
-			{
-				List->AddSlot().Padding(0, Section ? 8 : 0, 0, 4)
-				[
-					SNew(STextBlock).Font(FAppStyle::GetFontStyle("BoldFont"))
-					.Text(Pre.Levels[Index].IsEmpty() ? LOCTEXT("PrecheckSecMod", "The whole MOD") : FText::Format(LOCTEXT("PrecheckSecLevel", "Level: {0}"), FText::FromString(Pre.Levels[Index])))
-				];
-				Section = &Pre.Levels[Index];
-			}
-			const FString Who = Pre.Who[Index].IsEmpty() ? FString() : FString::Printf(TEXT("[%s] "), *Pre.Who[Index]);
+			FString Who;
+			if (const AActor* A = I.Actor.Get()) Who = FString::Printf(TEXT("[%s] "), *A->GetActorLabel());
 			List->AddSlot().Padding(0, 0, 0, 6)
 			[
 				SNew(SHorizontalBox)
@@ -1017,11 +931,9 @@ namespace
 		const FText Head = bErrors
 			? FText::Format(LOCTEXT("PrecheckErrText", "The MOD \"{0}\" cannot be packaged because of the following errors ({1}). Fix them, then choose Package MOD... again. The editor stays open."), FText::FromString(Mod), FText::AsNumber(Pre.Errors))
 			: FText::Format(LOCTEXT("PrecheckWarnText", "The MOD \"{0}\" has the following warnings ({1}). Ignore them and continue packaging?"), FText::FromString(Mod), FText::AsNumber(Pre.Warnings));
-		const FText Note = Pre.LevelsTotal == 0
-			? LOCTEXT("PrecheckNoLevel", "Checked: the MOD's assets (this MOD has no level). The list is also in Message Log > History MOD Kit.")
-			: Pre.LevelsChecked == Pre.LevelsTotal
-			? FText::Format(LOCTEXT("PrecheckAllLevels", "Checked: the MOD's assets and all its levels ({0}). The list is also in Message Log > History MOD Kit."), FText::AsNumber(Pre.LevelsTotal))
-			: FText::Format(LOCTEXT("PrecheckSomeLevels", "Checked: the MOD's assets and {0} of its {1} levels (step 2 of packaging checks them all). The list is also in Message Log > History MOD Kit."), FText::AsNumber(Pre.LevelsChecked), FText::AsNumber(Pre.LevelsTotal));
+		const FText Note = Pre.bLevelChecked
+			? LOCTEXT("PrecheckLevelDone", "Checked: the MOD's assets and the open level. The list is also in Message Log > History MOD Kit.")
+			: LOCTEXT("PrecheckLevelNot", "Checked: the MOD's assets (no level of this MOD is open, so no level was checked here; its levels are checked in step 2 of packaging). The list is also in Message Log > History MOD Kit.");
 		TSharedRef<SHorizontalBox> Buttons = SNew(SHorizontalBox);
 		if (bErrors)
 		{
@@ -1080,14 +992,9 @@ namespace
 		// in, and the open level when it is this MOD's): errors stop here with the list; warnings only ask to continue.
 		{
 			const FPackagePrecheck Pre = RunPackagePrecheck(Mod);
-			if (Pre.bCancelled)
-			{
-				Notify(LOCTEXT("PackageCancelled", "Package MOD: cancelled (not everything was saved).").ToString());
-				return;
-			}
 			if (Pre.Errors > 0 || Pre.Warnings > 0)
 			{
-				Report(FString::Printf(TEXT("Package MOD %s: check before packaging"), *Mod), Pre.Issues, Pre.Where);
+				Report(FString::Printf(TEXT("Package MOD %s: check before packaging"), *Mod), Pre.Issues);
 				TSharedRef<bool> bContinue = MakeShared<bool>(false);
 				FSlateApplication::Get().AddModalWindow(MakePrecheckWindow(Mod, Pre, bContinue), nullptr);
 				if (Pre.Errors > 0 || !*bContinue)
@@ -1139,31 +1046,11 @@ namespace
 
 	// --- Working in the author's own level (addendum 22, B12) ----------------------------------------------------------
 
-	/** The author opened one of the kit's internal host maps by hand. */
-	FText HostMapNotice()
-	{
-		return LOCTEXT("HostMapOpened", "The kit uses this level in the background (Bake Navmesh, Package MOD). It is not for working in: please open a level of your own MOD (/<your MOD>/Maps/). If you are asked to save this level, choose Don't Save.");
-	}
-
 	void OnMapOpened(const FString& Filename, bool bAsTemplate)
 	{
 		if (bAsTemplate || IsRunningCommandlet() || !GEditor || GEditor->PlayWorld)
 		{
 			return;
-		}
-		const FString Map = EditorWorld() ? EditorWorld()->GetOutermost()->GetName() : FString();
-		if (!FHistoryModKitWorkspace::bKitSwitchingMaps && (Map == FHistoryModKitWorkspace::HostBattlefield || Map == FHistoryModKitWorkspace::HostWorld))
-		{
-			UE_LOG(LogTemp, Log, TEXT("HistoryModKit: the kit's own level %s is open"), *Map);
-			if (!FApp::IsUnattended())
-			{
-				// After the map has finished opening.
-				FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([](float)
-				{
-					FMessageDialog::Open(EAppMsgType::Ok, HostMapNotice());
-					return false;
-				}));
-			}
 		}
 		const bool bModLevel = FHistoryModKitWorkspace::IsModLevelWorld(EditorWorld());
 		if (bModLevel) NavAutoOnForFirstBuild(); else UpdateNavAutoForMap();
@@ -1284,12 +1171,10 @@ bool HistoryModKitDialogs::OpenPackageDialogForShot(const FString& ModName)
 int32 HistoryModKitDialogs::OpenPackagePrecheckForShot(const FString& ModName, TArray<FString>& OutLines)
 {
 	const FPackagePrecheck Pre = RunPackagePrecheck(ModName);
-	OutLines.Add(FString::Printf(TEXT("LEVELS %d/%d"), Pre.LevelsChecked, Pre.LevelsTotal));
-	for (int32 Index = 0; Index < Pre.Issues.Num(); ++Index)
+	for (const FHistoryMarkerIssue& I : Pre.Issues)
 	{
-		const FHistoryMarkerIssue& I = Pre.Issues[Index];
 		if (I.Severity == EHistoryIssueSeverity::Info) continue;
-		OutLines.Add(FString::Printf(TEXT("%s %s <%s> [%s] %s"), I.Severity == EHistoryIssueSeverity::Error ? TEXT("ERROR") : TEXT("WARN"), *I.Code, *Pre.Levels[Index], *Pre.Who[Index], *FHistoryModKitTools::LocalizeIssueMessage(I.Code, I.Message)));
+		OutLines.Add(FString::Printf(TEXT("%s %s %s"), I.Severity == EHistoryIssueSeverity::Error ? TEXT("ERROR") : TEXT("WARN"), *I.Code, *FHistoryModKitTools::LocalizeIssueMessage(I.Code, I.Message)));
 	}
 	if (ShotWindow.IsValid())
 	{
