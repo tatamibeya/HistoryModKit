@@ -3,6 +3,8 @@
 #include "HistoryModKitSettings.h"
 #include "HistoryModMarker.h"
 
+#include "AssetCompilingManager.h"
+#include "AssetRegistry/AssetRegistryModule.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/SkyLightComponent.h"
 #include "Containers/Ticker.h"
@@ -19,7 +21,17 @@
 #include "FileHelpers.h"
 #include "Components/SkyAtmosphereComponent.h"
 #include "Components/VolumetricCloudComponent.h"
+#include "Dom/JsonObject.h"
+#include "HAL/FileManager.h"
+#include "Misc/FileHelper.h"
+#include "Misc/PackageName.h"
+#include "Misc/Paths.h"
 #include "Misc/ScopedSlowTask.h"
+#include "Misc/SecureHash.h"
+#include "Modules/ModuleManager.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+#include "Serialization/JsonWriter.h"
 #include "NavigationData.h"
 #include "NavigationSystem.h"
 #include "NavMesh/NavMeshBoundsVolume.h"
@@ -339,6 +351,199 @@ bool FHistoryModKitWorkspace::BakeNavmesh(const FString& LevelPackage, bool bReo
 		UEditorLoadingAndSavingUtils::LoadMap(LevelPackage);
 	}
 	return bOk;
+}
+
+// --- Package MOD: check the levels that are not open ------------------------------------------------------------------
+
+namespace
+{
+	FString LevelCheckFile(const FString& LevelPackage)
+	{
+		return FPaths::ProjectSavedDir() / TEXT("KitPrecheck") / (LevelPackage.Replace(TEXT("/"), TEXT("_")) + TEXT(".json"));
+	}
+
+	/**
+	 * What the result of a level check depends on: the level and the MOD's JSON files (by content: packaging writes them again
+	 * without a change), every asset of the MOD the level uses (size and time), and the kit itself.
+	 */
+	FString LevelCheckKey(const FString& LevelPackage)
+	{
+		FString Text;
+		auto AddFile = [&Text](const FString& File, bool bContent)
+		{
+			if (bContent)
+			{
+				Text += FString::Printf(TEXT("%s|%s\n"), *FPaths::GetCleanFilename(File), *LexToString(FMD5Hash::HashFile(*File)));
+			}
+			else
+			{
+				const FFileStatData S = IFileManager::Get().GetStatData(*File);
+				Text += FString::Printf(TEXT("%s|%lld|%lld\n"), *FPaths::GetCleanFilename(File), S.FileSize, S.ModificationTime.GetTicks());
+			}
+		};
+		FString File;
+		if (!FPackageName::DoesPackageExist(LevelPackage, &File)) return FString();
+		AddFile(File, true);
+		AddFile(FModuleManager::Get().GetModuleFilename(TEXT("HistoryModKitEditor")), false);
+		AddFile(FModuleManager::Get().GetModuleFilename(TEXT("HistoryModMarkers")), false);
+
+		const FString Mod = FHistoryModKitTools::GetModNameOfPackage(LevelPackage);
+		TArray<FString> ModFiles;
+		IFileManager::Get().FindFilesRecursive(ModFiles, *FHistoryModKitTools::GetModFilesDir(Mod), TEXT("*"), true, false);
+		ModFiles.Sort();
+		for (const FString& F : ModFiles) AddFile(F, FPaths::GetExtension(F).Equals(TEXT("json"), ESearchCase::IgnoreCase));
+
+		const FString Root = TEXT("/") + Mod + TEXT("/");
+		IAssetRegistry& AR = FAssetRegistryModule::GetRegistry();
+		AR.ScanPathsSynchronous({ TEXT("/") + Mod }, true);
+		TSet<FName> Seen = { FName(*LevelPackage) };
+		TArray<FName> Queue = Seen.Array();
+		while (Queue.Num() > 0)
+		{
+			TArray<FName> Deps;
+			AR.GetDependencies(Queue.Pop(EAllowShrinking::No), Deps);
+			for (const FName& D : Deps)
+			{
+				if (Seen.Contains(D) || !D.ToString().StartsWith(Root)) continue;
+				Seen.Add(D);
+				Queue.Add(D);
+			}
+		}
+		TArray<FString> Names;
+		for (const FName& N : Seen) Names.Add(N.ToString());
+		Names.Sort();
+		for (const FString& N : Names)
+		{
+			FString F;
+			if (N == LevelPackage) continue;
+			if (FPackageName::DoesPackageExist(N, &F)) AddFile(F, false); else Text += N + TEXT("|missing\n");
+		}
+		return FMD5::HashBytes(reinterpret_cast<const uint8*>(*Text), Text.Len() * sizeof(TCHAR));
+	}
+
+	void SaveLevelCheck(const FHistoryLevelCheck& Check, const FString& Key)
+	{
+		TArray<TSharedPtr<FJsonValue>> List;
+		for (int32 i = 0; i < Check.Issues.Num(); ++i)
+		{
+			const FHistoryMarkerIssue& I = Check.Issues[i];
+			TSharedRef<FJsonObject> O = MakeShared<FJsonObject>();
+			O->SetNumberField(TEXT("Severity"), static_cast<int32>(I.Severity));
+			O->SetStringField(TEXT("Code"), I.Code);
+			O->SetStringField(TEXT("Message"), I.Message);
+			O->SetStringField(TEXT("Asset"), I.Asset.ToString());
+			O->SetStringField(TEXT("Label"), Check.Labels[i]);
+			O->SetStringField(TEXT("Actor"), Check.ActorPaths[i].ToString());
+			List.Add(MakeShared<FJsonValueObject>(O));
+		}
+		TSharedRef<FJsonObject> Root = MakeShared<FJsonObject>();
+		Root->SetStringField(TEXT("Key"), Key);
+		Root->SetArrayField(TEXT("Issues"), List);
+		FString Text;
+		FJsonSerializer::Serialize(Root, TJsonWriterFactory<>::Create(&Text));
+		FFileHelper::SaveStringToFile(Text, *LevelCheckFile(Check.LevelPackage), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+	}
+}
+
+bool FHistoryModKitWorkspace::LoadLevelCheck(FHistoryLevelCheck& Check)
+{
+	FString Text, Key;
+	TSharedPtr<FJsonObject> Root;
+	const TArray<TSharedPtr<FJsonValue>>* List = nullptr;
+	if (!FFileHelper::LoadFileToString(Text, *LevelCheckFile(Check.LevelPackage)) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Root)
+		|| !Root.IsValid() || !Root->TryGetStringField(TEXT("Key"), Key) || Key.IsEmpty() || !Root->TryGetArrayField(TEXT("Issues"), List)
+		|| Key != LevelCheckKey(Check.LevelPackage))
+	{
+		return false;
+	}
+	TArray<FHistoryMarkerIssue> Issues;
+	TArray<FString> Labels;
+	TArray<FSoftObjectPath> ActorPaths;
+	for (const TSharedPtr<FJsonValue>& V : *List)
+	{
+		const TSharedPtr<FJsonObject>* O = nullptr;
+		int32 Severity = 0;
+		FHistoryMarkerIssue I;
+		FString Asset, Label, Actor;
+		if (!V.IsValid() || !V->TryGetObject(O) || !(*O)->TryGetNumberField(TEXT("Severity"), Severity) || !(*O)->TryGetStringField(TEXT("Code"), I.Code)
+			|| !(*O)->TryGetStringField(TEXT("Message"), I.Message))
+		{
+			return false;
+		}
+		(*O)->TryGetStringField(TEXT("Asset"), Asset);
+		(*O)->TryGetStringField(TEXT("Label"), Label);
+		(*O)->TryGetStringField(TEXT("Actor"), Actor);
+		I.Severity = static_cast<EHistoryIssueSeverity>(Severity);
+		if (!Asset.IsEmpty()) I.Asset = FSoftObjectPath(Asset);
+		Issues.Add(I);
+		Labels.Add(Label);
+		ActorPaths.Add(FSoftObjectPath(Actor));
+	}
+	Check.Issues = MoveTemp(Issues);
+	Check.Labels = MoveTemp(Labels);
+	Check.ActorPaths = MoveTemp(ActorPaths);
+	Check.bChecked = true;
+	Check.bFromCache = true;
+	return true;
+}
+
+void FHistoryModKitWorkspace::CheckLevels(const TArray<FHistoryLevelCheck*>& Checks, const FString& Reopen)
+{
+	if (!GEditor || GEditor->PlayWorld || Checks.Num() == 0) return;
+	FScopedSlowTask Task(Checks.Num() + 1.f, NSLOCTEXT("HistoryModKit", "PrecheckLevels", "Checking every level of the MOD"));
+	Task.MakeDialog();
+	// Off before the host opens: a level then keeps the navmesh it was baked with (that is what is checked). With auto update on,
+	// the host starts building an empty navmesh of its own when it opens, and finishing that throws the level's tiles away.
+	const bool bAutoBefore = SetNavigationAutoUpdate(false);
+	int32 Index = 0;
+	for (FHistoryLevelCheck* Check : Checks)
+	{
+		const FString Short = FPackageName::GetShortName(Check->LevelPackage);
+		Task.EnterProgressFrame(1.f, FText::Format(NSLOCTEXT("HistoryModKit", "PrecheckLevelStep", "Checking the MOD's levels: {0} ({1} of {2})"),
+			FText::FromString(Short), FText::AsNumber(++Index), FText::AsNumber(Checks.Num())));
+		const double Start = FPlatformTime::Seconds();
+		const FString Key = LevelCheckKey(Check->LevelPackage);
+		TGuardValue<bool> Guard(bKitSwitchingMaps, true);
+		const bool bWorld = FHistoryModKitTools::IsContinentLevelPackage(Check->LevelPackage);
+		UWorld* Host = UEditorLoadingAndSavingUtils::LoadMap(bWorld ? HostWorld : HostBattlefield);
+		if (!Host) continue;
+		ULevelStreaming* S = UEditorLevelUtils::AddLevelToWorld(Host, *Check->LevelPackage, ULevelStreamingAlwaysLoaded::StaticClass());
+		if (ULevel* Level = S ? S->GetLoadedLevel() : nullptr)
+		{
+			FAssetCompilingManager::Get().FinishAllCompilation(); // collision of meshes still being built
+			// The host's navmesh is registered on a tick of the navigation system; then the level's tiles go into it.
+			if (UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(Host))
+			{
+				for (int32 i = 0; i < 3; ++i) Nav->Tick(0.1f);
+			}
+			for (TActorIterator<ARecastNavMesh> It(Host); It; ++It) It->OnStreamingLevelAdded(Level, Host);
+			if (bWorld)
+			{
+				const FString SpotJson = FHistoryModKitTools::GetModFilesDir(FHistoryModKitTools::GetModNameOfPackage(Check->LevelPackage)) / TEXT("Json") / TEXT("DT_SpotList.json");
+				FHistoryModKitTools::CheckWorldLevel(Host, Level, FPaths::FileExists(SpotJson) ? SpotJson : FString(), Check->Issues);
+			}
+			else
+			{
+				FHistoryModKitTools::CheckBattlefieldLevel(Host, Level, Check->Issues);
+			}
+			for (FHistoryMarkerIssue& I : Check->Issues)
+			{
+				const AActor* A = I.Actor.Get();
+				Check->Labels.Add(A ? A->GetActorLabel() : FString());
+				Check->ActorPaths.Add(FSoftObjectPath(A));
+				I.Actor = nullptr; // gone with the host map
+			}
+			Check->bChecked = true;
+			if (!Key.IsEmpty()) SaveLevelCheck(*Check, Key);
+			UEditorLevelUtils::RemoveLevelFromWorld(Level);
+		}
+		CleanHost(Host, nullptr);
+		UE_LOG(LogTemp, Log, TEXT("HistoryModKit: pre-check of %s: %s, %.1f s"), *Check->LevelPackage, Check->bChecked ? TEXT("checked") : TEXT("could not load"), FPlatformTime::Seconds() - Start);
+	}
+	SetNavigationAutoUpdate(bAutoBefore);
+	Task.EnterProgressFrame(1.f, NSLOCTEXT("HistoryModKit", "BakeStep4", "Opening the level again"));
+	if (FPackageName::DoesPackageExist(Reopen)) UEditorLoadingAndSavingUtils::LoadMap(Reopen);
+	else UEditorLoadingAndSavingUtils::NewBlankMap(false);
 }
 
 bool FHistoryModKitWorkspace::SetNavigationAutoUpdate(bool bEnable)

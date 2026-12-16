@@ -7,9 +7,21 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "HistoryMarkerTypes.h"
 
 class UWorld;
 class ULevel;
+
+/** What the check of one level of a MOD found (Package MOD checks every level, open or not). */
+struct FHistoryLevelCheck
+{
+	FString LevelPackage;
+	TArray<FHistoryMarkerIssue> Issues; // the actors of a level that is not open are gone: use Labels
+	TArray<FString> Labels;             // same order as Issues: the actor's label, or empty
+	TArray<FSoftObjectPath> ActorPaths; // same order: the actor, found again when the level is open
+	bool bChecked = false;
+	bool bFromCache = false;            // nothing this level uses has changed since its last check
+};
 
 struct HISTORYMODKITEDITOR_API FHistoryModKitWorkspace
 {
@@ -45,6 +57,15 @@ struct HISTORYMODKITEDITOR_API FHistoryModKitWorkspace
 	 * chunks, saves only the level. bReopen: open the level directly again afterwards. Returns false with the reason in OutMessage.
 	 */
 	static bool BakeNavmesh(const FString& LevelPackage, bool bReopen, FString& OutMessage, int32* OutTiles = nullptr);
+
+	/** The result of the level's last check when nothing it uses has changed since (Saved/KitPrecheck). False: check it. */
+	static bool LoadLevelCheck(FHistoryLevelCheck& Check);
+
+	/**
+	 * Check levels that are not open, one after the other in the kit's host map (as step 2 of PackageMod does), then open
+	 * Reopen again. Saves the results for LoadLevelCheck. Replaces the open map: save it first. Nothing in the levels is changed.
+	 */
+	static void CheckLevels(const TArray<FHistoryLevelCheck*>& Checks, const FString& Reopen);
 
 	/** "Update Navigation Automatically" for this session (Level Editor setting + editor world's navigation system), not saved. Returns the previous value. */
 	static bool SetNavigationAutoUpdate(bool bEnable);
