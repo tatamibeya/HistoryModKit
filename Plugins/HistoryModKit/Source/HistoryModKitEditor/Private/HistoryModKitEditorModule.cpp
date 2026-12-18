@@ -490,15 +490,26 @@ namespace
 			bKitNavAutoOff = false;
 			bKitTempOn = true;
 		}
+		// 12/18: counted from the moment the build has been asked for (PrepareWorld, a few ticks after the level opened), not from
+		// the opening: a message box right after the opening (Bake Navmesh) stops the ticks, and auto update was turned off before
+		// the build had started, so the navmesh stayed empty. Now: wait until it is asked for, then until it is no longer running.
 		TWeakObjectPtr<UWorld> Weak(EditorWorld());
-		const double Start = FPlatformTime::Seconds();
-		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Weak, Start](float)
+		TSharedRef<double> Asked = MakeShared<double>(0.0);
+		TSharedRef<int32> Ticks = MakeShared<int32>(0);
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Weak, Asked, Ticks](float)
 		{
 			UWorld* W = Weak.Get();
 			if (!W || W != EditorWorld() || !bKitTempOn) return false; // another map opened: its own OnMapOpened decides
+			++*Ticks;
 			const double Now = FPlatformTime::Seconds();
+			if (FHistoryModKitWorkspace::bWorkingNavPending && *Ticks < 1200) return true;
+			if (*Asked == 0.0)
+			{
+				*Asked = Now;
+				*Ticks = 0;
+			}
 			UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(W);
-			if (Now < Start + 2.0 || (Nav && Nav->IsNavigationBuildInProgress() && Now < Start + 900.0)) return true;
+			if (Now < *Asked + 2.0 || *Ticks < 10 || (Nav && Nav->IsNavigationBuildInProgress() && Now < *Asked + 900.0)) return true;
 			UpdateNavAutoForMap();
 			return false;
 		}));

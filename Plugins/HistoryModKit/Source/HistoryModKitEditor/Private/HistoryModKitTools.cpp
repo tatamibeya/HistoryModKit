@@ -49,6 +49,7 @@
 #include "NavMesh/NavMeshBoundsVolume.h"
 #include "NavModifierVolume.h"
 #include "NavAreas/NavArea_Obstacle.h"
+#include "NavMesh/NavMeshPath.h"
 #include "NavMesh/RecastNavMesh.h"
 #include "NavMesh/RecastNavMeshDataChunk.h"
 #include "NavigationPath.h"
@@ -323,6 +324,70 @@ namespace HistoryKit
 	{
 		FNavLocation Out;
 		return Nav && Nav->ProjectPointToNavigation(P, Out, Extent);
+	}
+
+	/**
+	 * 12/18: where a walking path leaves the green ground. On a continent the ground off the roads is NavArea_Obstacle (cost
+	 * DefaultCost of the area, 1,000,000 per cm in the engine), roads and the ground around the spots are NavArea_Default, so a
+	 * path keeps to green ground wherever green ground joins its two ends. Returns the length (cm) walked on NavArea_Obstacle, from
+	 * the cost of each polygon of the path's corridor (cost = distance x area cost), and the stretches (first and last point
+	 * on NavArea_Obstacle, sampled every 2 m along the path), the longest first.
+	 */
+	struct FOffRoadStretch
+	{
+		FVector From = FVector::ZeroVector;
+		FVector To = FVector::ZeroVector;
+		double Length = 0.0;
+	};
+	double OffRoadLength(const ARecastNavMesh* Recast, const FNavigationPath& Path, TArray<FOffRoadStretch>* OutStretches)
+	{
+		const FNavMeshPath* MP = Path.CastPath<FNavMeshPath>();
+		const double ObstacleCost = FMath::Max(2.0, (double)GetDefault<UNavArea_Obstacle>()->DefaultCost);
+		if (!MP || !Recast || MP->PathCorridor.Num() != MP->PathCorridorCost.Num())
+		{
+			return 0.0;
+		}
+		double Off = 0.0;
+		for (int32 i = 0; i < MP->PathCorridor.Num(); ++i)
+		{
+			const UClass* Area = Recast->GetAreaClass(Recast->GetPolyAreaID(MP->PathCorridor[i]));
+			if (Area && Area->IsChildOf(UNavArea_Obstacle::StaticClass()))
+			{
+				Off += MP->PathCorridorCost[i] / ObstacleCost;
+			}
+		}
+		if (OutStretches && Off > 0.0)
+		{
+			const TArray<FNavPathPoint>& Pts = Path.GetPathPoints();
+			const FVector Ext(50.f, 50.f, 300.f);
+			bool bIn = false;
+			FVector Last = FVector::ZeroVector;
+			for (int32 i = 0; i + 1 < Pts.Num(); ++i)
+			{
+				const FVector A = Pts[i].Location, B = Pts[i + 1].Location;
+				const int32 Steps = FMath::Max(1, FMath::CeilToInt(FVector::Dist(A, B) / 200.0));
+				for (int32 s = 0; s <= Steps; ++s)
+				{
+					const FVector P = FMath::Lerp(A, B, (double)s / Steps);
+					const NavNodeRef Ref = Recast->FindNearestPoly(P, Ext);
+					const UClass* Area = Ref != INVALID_NAVNODEREF ? Recast->GetAreaClass(Recast->GetPolyAreaID(Ref)) : nullptr;
+					const bool bOff = Area && Area->IsChildOf(UNavArea_Obstacle::StaticClass());
+					if (bOff && !bIn)
+					{
+						OutStretches->Add({ P, P, 0.0 });
+					}
+					else if (bOff)
+					{
+						OutStretches->Last().Length += FVector::Dist(Last, P);
+						OutStretches->Last().To = P;
+					}
+					bIn = bOff;
+					Last = P;
+				}
+			}
+			OutStretches->Sort([](const FOffRoadStretch& X, const FOffRoadStretch& Y) { return X.Length > Y.Length; });
+		}
+		return Off;
 	}
 
 	bool HasGround(UWorld* World, const FVector& P)
@@ -4432,7 +4497,7 @@ void FHistoryModKitTools::CheckWorldLevel(UWorld* World, ULevel* Level, const FS
 		TMap<const AHistorySpotMarker*, TArray<const AHistorySpotMarker*>> Walkable;
 		TSet<TPair<const AHistorySpotMarker*, const AHistorySpotMarker*>> Tried;
 		int32 PairsOk = 0, PairsNg = 0;
-		UE_LOG(LogHistoryModKit, Display, TEXT("Spot-to-spot paths (A, B, length m, OK/NG). NG = WD-NAV-LINK")); // W7: the heading the guide shows
+		UE_LOG(LogHistoryModKit, Display, TEXT("Spot-to-spot paths (A, B, length m, OK/NG, off the roads m). NG = WD-NAV-LINK, long off the roads = WD-NAV-ROAD")); // W7: the heading the guide shows
 		for (const AHistorySpotMarker* A : OnNavSpots)
 		{
 			for (const AHistorySpotMarker* B : A->ConnectedSpots)
@@ -4445,12 +4510,26 @@ void FHistoryModKitTools::CheckWorldLevel(UWorld* World, ULevel* Level, const FS
 				const FPathFindingResult R = Nav->FindPathSync(Query, EPathFindingMode::Regular);
 				const bool bOk = R.IsSuccessful() && !R.IsPartial() && R.Path.IsValid();
 				const double Len = bOk ? R.Path->GetLength() / 100.0 : 0.0;
-				UE_LOG(LogHistoryModKit, Display, TEXT("WD-NAV-PATH  %s, %s, %.0f, %s"), *A->SpotID.ToString(), *B->SpotID.ToString(), Len, bOk ? TEXT("OK") : TEXT("NG"));
+				// 12/18: the path's length off the green ground (roads and the ground around the spots). Armies keep to the roads
+				// as far as they can; a long way over NavArea_Obstacle means the roads do not join the two spots.
+				const double OffRoad = bOk ? OffRoadLength(Recast, *R.Path, nullptr) : 0.0;
+				UE_LOG(LogHistoryModKit, Display, TEXT("WD-NAV-PATH  %s, %s, %.0f, %s, off the roads %.0f m"), *A->SpotID.ToString(), *B->SpotID.ToString(), Len, bOk ? TEXT("OK") : TEXT("NG"), OffRoad / 100.0);
 				if (bOk)
 				{
 					++PairsOk;
 					Walkable.FindOrAdd(A).Add(B);
 					Walkable.FindOrAdd(B).Add(A);
+					if (OffRoad >= UHistoryModKitSettings::Get()->OffRoadWarnCm)
+					{
+						TArray<FOffRoadStretch> Stretches;
+						OffRoadLength(Recast, *R.Path, &Stretches);
+						FString Where;
+						for (int32 i = 0; i < FMath::Min(2, Stretches.Num()); ++i)
+						{
+							Where += FString::Printf(TEXT("%s(%.0f, %.0f) - (%.0f, %.0f) %.0f m"), i ? TEXT(", ") : TEXT(""), Stretches[i].From.X, Stretches[i].From.Y, Stretches[i].To.X, Stretches[i].To.Y, Stretches[i].Length / 100.0);
+						}
+						Add(Out, EHistoryIssueSeverity::Warning, TEXT("WD-NAV-ROAD"), FString::Printf(TEXT("Between spots \"%s\" and \"%s\" the walking path leaves the green ground (roads and the ground around the spots) for %.0f m: %s. Off the roads the ground is NavArea_Obstacle, so armies and people walking between these spots may take a strange route. Join a road (green with P) to the green ground around both spots and run \"Bake Navmesh\"."), *A->SpotID.ToString(), *B->SpotID.ToString(), OffRoad / 100.0, *Where), A);
+					}
 				}
 				else
 				{

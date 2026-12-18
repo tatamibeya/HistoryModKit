@@ -55,6 +55,9 @@ public:
 	/** Search node limit of the walking-path check between connected spots (WD-NAV-PATH). The kit's navmesh default (2048) gives up on long paths. */
 	UPROPERTY(Config, VisibleAnywhere, BlueprintReadOnly, Category = "Continent") int32 NavCheckMaxSearchNodes = 65536;
 
+	/** WD-NAV-ROAD: a walking path between connected spots that goes this far (cm) over the ground off the roads (NavArea_Obstacle) is reported. Short gaps where the green areas meet are not. */
+	UPROPERTY(Config, VisibleAnywhere, BlueprintReadOnly, Category = "Continent") float OffRoadWarnCm = 200.f;
+
 	/** A continent MOD is moved at package time so that its bounds box ends at or before this X (world cm, the edge of the base continent). Authors build at the origin. */
 	UPROPERTY(Config, VisibleAnywhere, BlueprintReadOnly, Category = "Continent") float ContinentMaxX = -410000.f;
 

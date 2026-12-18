@@ -35,6 +35,9 @@ struct HISTORYMODKITEDITOR_API FHistoryModKitWorkspace
 	/** True while the kit itself switches maps (its own loads must not be prepared again). */
 	static bool bKitSwitchingMaps;
 
+	/** 12/18: the working navmesh of the level just opened is waiting to be built (PrepareWorld asks for it on a later tick). */
+	static bool bWorkingNavPending;
+
 	/** The world's persistent level is a MOD level (/<Mod>/...). */
 	static bool IsModLevelWorld(const UWorld* World);
 

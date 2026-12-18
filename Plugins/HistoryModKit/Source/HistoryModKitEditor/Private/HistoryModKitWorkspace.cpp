@@ -43,6 +43,7 @@ const FName FHistoryModKitWorkspace::PreviewTag(TEXT("HistoryKitWorking"));
 const TCHAR* FHistoryModKitWorkspace::HostBattlefield = TEXT("/HistoryModKit/Maps/KitHost_Battlefield");
 const TCHAR* FHistoryModKitWorkspace::HostWorld = TEXT("/HistoryModKit/Maps/KitHost_World");
 bool FHistoryModKitWorkspace::bKitSwitchingMaps = false;
+bool FHistoryModKitWorkspace::bWorkingNavPending = false;
 
 namespace
 {
@@ -164,14 +165,22 @@ int32 FHistoryModKitWorkspace::PrepareWorld(UWorld* World)
 	{
 		// The navigation system registers new navigation data on its next tick; build it then (Build() would also throw away
 		// the chunks saved in this level, so it is not used here).
+		// 12/18: counted in ticks, not seconds. A message box (Bake Navmesh's "Baked ... tiles") stops the ticks for as long as
+		// it is open; with a time limit the build was never asked for after it, and the navmesh stayed empty (nothing with P).
 		TWeakObjectPtr<ARecastNavMesh> Weak(Nav);
-		const double Until = FPlatformTime::Seconds() + 30.0;
-		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Weak, Until](float)
+		TSharedRef<int32> Ticks = MakeShared<int32>(0);
+		bWorkingNavPending = true;
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Weak, Ticks](float)
 		{
 			ARecastNavMesh* N = Weak.Get();
-			if (!N || FPlatformTime::Seconds() > Until) return false;
+			if (!N || ++*Ticks > 600)
+			{
+				bWorkingNavPending = false;
+				return false;
+			}
 			if (!N->IsRegistered()) return true;
 			N->RebuildAll();
+			bWorkingNavPending = false;
 			return false;
 		}));
 	}
